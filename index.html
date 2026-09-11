@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dhanush — Full Stack Java Developer Portfolio</title>
+  <meta name="description"
+    content="Portfolio of Dhanush, Full Stack Java Developer specializing in Java 17, Spring Boot 3, Spring Security, JWT, React.js, and AWS EC2 Docker deployments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --accent: #ff5018;
+      --accent-glow: rgba(255, 80, 24, 0.4);
+      --accent-hover: #ff6838;
+      --text: #ffffff;
+      --text-muted: #94949e;
+      --card-bg: rgba(14, 14, 18, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover-border: rgba(255, 80, 24, 0.45);
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-display: 'Space Grotesk', var(--font-main);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-main);
+      scroll-behavior: auto;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100vh;
+      background-color: var(--bg);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body.menu-open {
+      overflow: hidden !important;
+      touch-action: none;
+    }
+
+    /* Custom Modern Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* FIXED CANVAS BACKGROUND */
+    #canvas-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Ambient dark gradient overlay to ensure crystal clear contrast on mobile & desktop */
+    .ambient-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.85) 100%);
+    }
+
+    /* MAIN CONTENT WRAPPER */
+    #content-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      pointer-events: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 32px);
+    }
+
+    /* NAVIGATION */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(0, 0, 0, 0.7);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.3s ease;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 4vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+      z-index: 110;
+    }
+
+    .logo span {
+      color: var(--accent);
+      font-size: 1.6rem;
+      line-height: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      padding: 8px 0;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-cta-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 24px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 18px var(--accent-glow);
+      text-align: center;
+      touch-action: manipulation;
+    }
+
+    .btn-pill:hover,
+    .btn-pill:focus-visible {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      text-align: center;
+      touch-action: manipulation;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* HAMBURGER TOGGLE BUTTON */
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      cursor: pointer;
+      padding: 0;
+      gap: 5px;
+      z-index: 110;
+      transition: all 0.25s ease;
+      touch-action: manipulation;
+    }
+
+    .mobile-toggle:hover,
+    .mobile-toggle:focus-visible {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--accent);
+    }
+
+    .hamburger-line {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    }
+
+    /* Mobile Menu Open State */
+    .navbar.is-open .hamburger-line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .navbar.is-open .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .navbar.is-open .hamburger-line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* MOBILE DRAWER OVERLAY */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: rgba(6, 6, 8, 0.97);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      z-index: 105;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: calc(84px + env(safe-area-inset-top, 0px)) clamp(20px, 6vw, 36px) calc(28px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
+    }
+
+    .navbar.is-open .mobile-drawer {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-nav-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 5vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link:active {
+      color: var(--accent);
+      background: rgba(255, 80, 24, 0.08);
+    }
+
+    .mobile-drawer-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      width: 100%;
+    }
+
+    .mobile-nav-cta {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 24px;
+      font-size: 0.96rem;
+    }
+
+    .mobile-drawer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .mobile-drawer-contact a {
+      color: var(--text-muted);
+      text-decoration: none;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+    }
+
+    .mobile-drawer-contact a:hover {
+      color: var(--accent);
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: clamp(100px, 14vh, 140px);
+      padding-bottom: clamp(40px, 8vh, 70px);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      font-size: clamp(0.74rem, 2.5vw, 0.82rem);
+      font-weight: 500;
+      color: #e2e2e8;
+      width: fit-content;
+      max-width: 100%;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      line-height: 1.35;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      min-width: 7px;
+      min-height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 48px;
+      align-items: flex-end;
+      margin-bottom: clamp(36px, 6vh, 56px);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 8vw, 5.8rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -2px;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-bottom: 8px;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.95rem, 2.8vw, 1.1rem);
+      line-height: 1.65;
+      color: #d1d1db;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* CORE COMPETENCY HIGHLIGHTS BAR */
+    .highlights-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: clamp(18px, 3vw, 24px) clamp(18px, 3.5vw, 32px);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      margin-bottom: 32px;
+    }
+
+    .highlight-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .highlight-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.4px;
+    }
+
+    .highlight-title span {
+      color: var(--accent);
+    }
+
+    .highlight-label {
+      font-size: clamp(0.76rem, 2vw, 0.82rem);
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* QUICK INFO STRIP */
+    .info-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px clamp(16px, 3vw, 24px);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: clamp(0.8rem, 2.2vw, 0.86rem);
+      color: #b0b0bc;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .info-strip-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      word-break: break-word;
+    }
+
+    .info-strip-item a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .info-strip-item a:hover {
+      color: var(--accent);
+    }
+
+    /* COMMON SECTION STYLES */
+    .section-wrapper {
+      padding: clamp(70px, 12vh, 120px) 0;
+      position: relative;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 36px;
+      align-items: flex-end;
+      margin-bottom: clamp(36px, 6vh, 56px);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: clamp(0.74rem, 2vw, 0.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -1.2px;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .section-desc-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-desc {
+      font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* ABOUT SECTION */
+    .about-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: clamp(24px, 5vw, 48px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: clamp(0.95rem, 2.6vw, 1.1rem);
+      line-height: 1.75;
+      color: #d1d1db;
+    }
+
+    .about-text strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .about-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 16px 20px;
+      transition: all 0.3s ease;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--card-hover-border);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .pillar-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pillar-title span {
+      color: var(--accent);
+    }
+
+    .pillar-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* SKILLS SECTION */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 32px) clamp(20px, 3.5vw, 28px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 28px;
+      right: 28px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 0 0 3px 3px;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--card-hover-border);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .skill-card:hover::before {
+      opacity: 1;
+      box-shadow: 0 0 16px var(--accent);
+    }
+
+    .skill-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .skill-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3.2vw, 1.4rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      font-size: clamp(0.78rem, 2.2vw, 0.85rem);
+      font-weight: 500;
+      color: #e5e5eb;
+      transition: all 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      background: rgba(255, 80, 24, 0.15);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* PROJECTS SECTION */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      border-color: var(--card-hover-border);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .project-image-wrap {
+      width: 100%;
+      height: clamp(190px, 32vw, 280px);
+      overflow: hidden;
+      position: relative;
+      background: #09090c;
+    }
+
+    .project-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-card:hover .project-image-wrap img {
+      transform: scale(1.05);
+    }
+
+    .project-body {
+      padding: clamp(20px, 4vw, 28px);
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .project-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .project-date {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 3.2vw, 1.32rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.4px;
+      line-height: 1.25;
+    }
+
+    .project-desc {
+      font-size: clamp(0.86rem, 2.4vw, 0.92rem);
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .project-tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tech-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      color: #d1d1db;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .project-link:hover {
+      color: var(--accent-hover);
+      transform: translateX(3px);
+    }
+
+    /* EDUCATION & CERTIFICATIONS (2 COLUMNS) */
+    .edu-cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .timeline-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .timeline-col-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 3.5vw, 1.5rem);
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .timeline-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: clamp(22px, 4vw, 32px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-card:hover {
+      border-color: var(--card-hover-border);
+      transform: translateY(-4px);
+    }
+
+    .timeline-date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      background: rgba(255, 80, 24, 0.1);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      width: fit-content;
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 3vw, 1.35rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.4px;
+    }
+
+    .timeline-inst {
+      font-size: clamp(0.88rem, 2.4vw, 0.95rem);
+      font-weight: 600;
+      color: #d1d1db;
+    }
+
+    .timeline-desc {
+      font-size: clamp(0.84rem, 2.3vw, 0.9rem);
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+      padding: clamp(70px, 12vh, 120px) 0 clamp(60px, 10vh, 100px);
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 32px;
+      padding: clamp(36px, 8vw, 72px) clamp(20px, 5vw, 48px);
+      text-align: center;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .contact-tag {
+      font-size: clamp(0.75rem, 2vw, 0.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+    }
+
+    .contact-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5.5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      color: #fff;
+      max-width: 760px;
+      word-break: break-word;
+    }
+
+    .contact-desc {
+      font-size: clamp(0.95rem, 2.8vw, 1.1rem);
+      color: #c4c4d0;
+      max-width: 600px;
+      line-height: 1.65;
+    }
+
+    .contact-details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 8px;
+    }
+
+    .contact-info-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: clamp(16px, 3vw, 20px) 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.25s ease;
+      min-height: 48px;
+      word-break: break-word;
+    }
+
+    .contact-info-box:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--card-hover-border);
+    }
+
+    .contact-box-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+
+    .contact-box-val {
+      font-size: clamp(0.85rem, 2.4vw, 0.95rem);
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .contact-box-val:hover {
+      color: var(--accent);
+    }
+
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 36px 0;
+      padding-bottom: max(36px, env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: clamp(0.82rem, 2.2vw, 0.88rem);
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 2px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* RESPONSIVE MEDIA QUERIES */
+    /* Tablet & Medium Screens (<= 1024px) */
+    @media (max-width: 1024px) {
+
+      .hero-top-grid,
+      .section-header,
+      .about-card {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .projects-grid,
+      .edu-cert-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .highlights-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile Screens (<= 768px) */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none !important;
+      }
+
+      .desktop-only-cta {
+        display: none !important;
+      }
+
+      .mobile-toggle {
+        display: flex;
+      }
+
+      .nav-inner {
+        height: 64px;
+      }
+
+      .hero-top-grid {
+        margin-bottom: 36px;
+      }
+
+      .highlights-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .info-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    /* Small Mobile Screens (<= 480px) */
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: clamp(2.4rem, 11vw, 3.4rem);
+        line-height: 1.05;
+        letter-spacing: -1.2px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-actions .btn-pill,
+      .hero-actions .btn-secondary {
+        width: 100%;
+        min-height: 48px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-actions {
+        flex-direction: column;
+      }
+
+      .contact-actions .btn-pill,
+      .contact-actions .btn-secondary {
+        width: 100%;
+        min-height: 48px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+        gap: 16px;
+      }
+    }
+
+    /* Extra Small Viewports (<= 360px: e.g. 320px iPhone SE) */
+    @media (max-width: 360px) {
+      .highlights-bar {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .container {
+        padding: 0 14px;
+      }
+
+      .status-badge {
+        font-size: 0.72rem;
+        padding: 6px 10px;
+      }
+    }
+
+    /* ACCESSIBILITY: PREFERS-REDUCED-MOTION */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .btn-pill:hover,
+      .btn-secondary:hover,
+      .work-card:hover,
+      .project-card:hover,
+      .skill-card:hover,
+      .timeline-card:hover {
+        transform: none !important;
+      }
+
+      .project-card:hover .project-image-wrap img {
+        transform: none !important;
+      }
+    }
+
+    /* TOUCH SPECIFIC ADJUSTMENTS */
+    @media (hover: none) {
+      .btn-pill:hover {
+        transform: none;
+      }
+
+      .btn-secondary:hover {
+        transform: none;
+      }
+
+      .project-card:hover {
+        transform: none;
+      }
+
+      .project-card:hover .project-image-wrap img {
+        transform: none;
+      }
+
+      .skill-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND CANVAS FOR SMOOTH SCROLL ANIMATION -->
+  <div id="canvas-container">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- AMBIENT CONTRAST OVERLAY -->
+  <div class="ambient-overlay"></div>
+
+  <!-- FOREGROUND CONTENT SECTIONS -->
+  <div id="content-wrapper">
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#hero" class="logo">
+          DHANUSH<span>.</span>
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta-wrap">
+          <a href="#contact" class="btn-pill desktop-only-cta">Get In Touch</a>
+
+          <!-- MOBILE HAMBURGER BUTTON -->
+          <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle navigation menu"
+            aria-expanded="false" aria-controls="mobile-menu-drawer">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MOBILE DRAWER OVERLAY -->
+      <div id="mobile-menu-drawer" class="mobile-drawer" aria-hidden="true">
+        <ul class="mobile-nav-links">
+          <li><a href="#hero" class="mobile-nav-link">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link">About</a></li>
+          <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+          <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+          <li><a href="#education" class="mobile-nav-link">Education</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+        <div class="mobile-drawer-footer">
+          <a href="#contact" class="btn-pill mobile-nav-cta">Get In Touch</a>
+          <div class="mobile-drawer-contact">
+            <a href="mailto:dhanushgurusamy163@gmail.com">dhanushgurusamy163@gmail.com</a>
+            <a href="tel:+917299626516">+91 7299626516</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Full Stack Java Developer (Fresher) • Chennai, Tamilnadu
+        </div>
+
+        <div class="hero-top-grid">
+          <h1 class="hero-title">
+            DHANUSH<br>
+            <span>Java Developer</span>
+          </h1>
+          <div class="hero-desc-col">
+            <p class="hero-desc">
+              Detail-oriented Full Stack Java Developer with hands-on experience in designing and developing secure,
+              scalable web applications using Java 17, Spring Boot 3, Spring Security, JWT, React.js, MySQL, HTML, CSS,
+              and JavaScript.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn-pill">View Projects ↓</a>
+              <a href="#contact" class="btn-secondary">Contact Me</a>
+              <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener"
+                class="btn-secondary">GitHub Profile ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CORE COMPETENCY HIGHLIGHTS (Direct from Resume) -->
+        <div class="highlights-bar">
+          <div class="highlight-item">
+            <div class="highlight-title">Java 17 <span>&</span> Spring</div>
+            <div class="highlight-label">Spring Boot 3, Spring Security & REST APIs</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-title">Auth <span>&</span> Security</div>
+            <div class="highlight-label">JWT Token Auth & Role-Based Access</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-title">Docker <span>&</span> AWS</div>
+            <div class="highlight-label">Containerized EC2 Deployment with Nginx & SSL</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-title">React <span>&</span> MySQL</div>
+            <div class="highlight-label">Modern Frontend, Schema Design & CRUD</div>
+          </div>
+        </div>
+
+        <!-- QUICK INFO STRIP (Direct from Resume) -->
+        <div class="info-strip">
+          <div class="info-strip-item">
+            <span>📍 Location:</span>
+            <strong>Chennai, Tamilnadu</strong>
+          </div>
+          <div class="info-strip-item">
+            <span>✉️ Email:</span>
+            <a href="mailto:dhanushgurusamy163@gmail.com">dhanushgurusamy163@gmail.com</a>
+          </div>
+          <div class="info-strip-item">
+            <span>📞 Phone:</span>
+            <a href="tel:+917299626516">+91 7299626516</a>
+          </div>
+          <div class="info-strip-item">
+            <span>🔗 GitHub:</span>
+            <a href="https://github.com/captain-projects-creator" target="_blank"
+              rel="noopener">captain-projects-creator</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT ME -->
+    <section id="about" class="section-wrapper">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">About Me</span>
+            <h2 class="section-title">Engineering Secure & Scalable Applications</h2>
+          </div>
+          <div class="section-desc-wrap">
+            <p class="section-desc">
+              Passionate about writing clean code, solving real-world problems, and continuously learning modern
+              full-stack technologies.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-card">
+          <div class="about-text">
+            <p>
+              I am a <strong>Detail-oriented Full Stack Java Developer (Fresher)</strong> with hands-on experience in
+              designing and developing secure, scalable web applications using <strong>Java 17, Spring Boot 3, Spring
+                Security, JWT, React.js, MySQL, HTML, CSS, and JavaScript</strong>.
+            </p>
+            <p>
+              Experienced in building <strong>RESTful APIs</strong>, implementing <strong>role-based
+                authentication</strong>, and deploying containerized applications using <strong>Docker on AWS
+                EC2</strong> with Nginx reverse proxy and SSL encryption.
+            </p>
+          </div>
+          <div class="about-pillars">
+            <div class="pillar-card">
+              <div class="pillar-title"><span>01 /</span> Backend & Architecture</div>
+              <div class="pillar-desc">Building robust REST APIs and modular services using Java 17 and Spring Boot 3
+                framework.</div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-title"><span>02 /</span> Security & Identity</div>
+              <div class="pillar-desc">Configuring Spring Security with stateless JWT authentication and granular
+                role-based access control.</div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-title"><span>03 /</span> Cloud & Deployment</div>
+              <div class="pillar-desc">Containerizing with Docker and deploying production services on AWS EC2 with
+                Nginx & SSL certificates.</div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-title"><span>04 /</span> Database Management</div>
+              <div class="pillar-desc">Relational MySQL schema design, data validation, and high-performance CRUD
+                queries.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TECHNICAL SKILLS (Categorized 100% from Resume) -->
+    <section id="skills" class="section-wrapper">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Skills & Expertise</span>
+            <h2 class="section-title">Technical Competencies</h2>
+          </div>
+          <div class="section-desc-wrap">
+            <p class="section-desc">
+              Structured technical proficiencies mastered through hands-on project development and specialized training.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <!-- FRONTEND -->
+          <div class="skill-card">
+            <span class="skill-category">Client-Side</span>
+            <h3 class="skill-title">Frontend</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS</span>
+              <span class="skill-tag">Tailwind CSS 4</span>
+              <span class="skill-tag">JavaScript (ES6)</span>
+              <span class="skill-tag">React.js</span>
+            </div>
+          </div>
+
+          <!-- BACKEND -->
+          <div class="skill-card">
+            <span class="skill-category">Server-Side</span>
+            <h3 class="skill-title">Backend</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Java 17</span>
+              <span class="skill-tag">Spring Boot 3</span>
+              <span class="skill-tag">JWT Authentication</span>
+              <span class="skill-tag">REST APIs</span>
+            </div>
+          </div>
+
+          <!-- DEVOPS & DEPLOYMENT -->
+          <div class="skill-card">
+            <span class="skill-category">Infrastructure</span>
+            <h3 class="skill-title">DevOps & Deployment</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">AWS EC2</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">Nginx</span>
+              <span class="skill-tag">SSL (Encrypt)</span>
+            </div>
+          </div>
+
+          <!-- DATABASE -->
+          <div class="skill-card">
+            <span class="skill-category">Persistence</span>
+            <h3 class="skill-title">Database</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">CRUD Operations</span>
+              <span class="skill-tag">Database Schema Design</span>
+              <span class="skill-tag">Data Validation</span>
+            </div>
+          </div>
+
+          <!-- TOOLS -->
+          <div class="skill-card">
+            <span class="skill-category">Workflow & Utilities</span>
+            <h3 class="skill-title">Tools</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">VS Code</span>
+              <span class="skill-tag">Postman</span>
+              <span class="skill-tag">Chrome DevTools</span>
+            </div>
+          </div>
+
+          <!-- PRACTICES -->
+          <div class="skill-card">
+            <span class="skill-category">Development Standards</span>
+            <h3 class="skill-title">Core Practices</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Clean Code</span>
+              <span class="skill-tag">Role-Based Access (RBAC)</span>
+              <span class="skill-tag">Containerization</span>
+              <span class="skill-tag">API Integration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PROJECTS (Real Projects from Resume) -->
+    <section id="projects" class="section-wrapper">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Portfolio</span>
+            <h2 class="section-title">Featured Projects</h2>
+          </div>
+          <div class="section-desc-wrap">
+            <p class="section-desc">
+              Production-focused full-stack web applications featuring role-based authentication, modular architecture,
+              and cloud deployment.
+            </p>
+            <div>
+              <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener"
+                class="btn-pill">GitHub Projects ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROJECT 1: SMART LEARNING PLATFORM -->
+          <article class="project-card">
+            <div class="project-image-wrap">
+              <img src="banner1.png" alt="Smart Learning Platform" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-date">Feb 2026 – Mar 2026</span>
+                <h3 class="project-title">Smart Learning Platform (www.tmmslearnings.com)</h3>
+                <p class="project-desc">
+                  Built a full-stack Smart Learning Platform focused on TNSCERT and CBSE syllabus (Classes 6–12),
+                  enabling structured learning via Standards → Subjects → Units → Topics. Designed an admin panel for
+                  managing educational content using a rich text editor (TipTap) with image and video support.
+                  Implemented authentication, role-based access control (Admin/Student), quiz system, and user progress
+                  tracking.
+                </p>
+              </div>
+              <div>
+                <div class="project-tech-list">
+                  <span class="tech-pill">Java 17</span>
+                  <span class="tech-pill">Spring Boot 3</span>
+                  <span class="tech-pill">TipTap Editor</span>
+                  <span class="tech-pill">Quiz System</span>
+                  <span class="tech-pill">RBAC</span>
+                  <span class="tech-pill">Progress Tracking</span>
+                </div>
+                <div class="project-footer" style="margin-top: 14px;">
+                  <a href="https://www.tmmslearnings.com/" target="_blank" rel="noopener" class="project-link">
+                    Check Live ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: BOOKMYEVENT -->
+          <article class="project-card">
+            <div class="project-image-wrap">
+              <img src="banner2.png" alt="BookMyEvent Booking System" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-date">Oct 2025 – Dec 2025</span>
+                <h3 class="project-title">BookMyEvent – Event Booking System</h3>
+                <p class="project-desc">
+                  Full-stack web application built with Java 17 and Spring Boot 3 for secure event registration and
+                  booking. Implemented JWT authentication and role-based access using Spring Security. Developed REST
+                  APIs with MySQL integration and deployed the Dockerized application on AWS EC2 with Nginx and SSL.
+                </p>
+              </div>
+              <div>
+                <div class="project-tech-list">
+                  <span class="tech-pill">Java 17</span>
+                  <span class="tech-pill">Spring Boot 3</span>
+                  <span class="tech-pill">Spring Security</span>
+                  <span class="tech-pill">JWT</span>
+                  <span class="tech-pill">Docker</span>
+                  <span class="tech-pill">AWS EC2</span>
+                  <span class="tech-pill">Nginx & SSL</span>
+                  <span class="tech-pill">MySQL</span>
+                </div>
+                <div class="project-footer" style="margin-top: 14px;">
+                  <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener"
+                    class="project-link">
+                    View Project ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: TRACKMATE -->
+          <article class="project-card">
+            <div class="project-image-wrap">
+              <img src="banner3.png" alt="TrackMate Attendance Management" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-date">May 2025 – Sep 2025</span>
+                <h3 class="project-title">TrackMate – Attendance Management System</h3>
+                <p class="project-desc">
+                  Web-based attendance system developed using Java and Spring Boot to manage employees and track
+                  attendance. Implemented authentication and role-based access control. Designed REST APIs with MySQL
+                  integration and built the frontend using HTML, CSS, and JavaScript.
+                </p>
+              </div>
+              <div>
+                <div class="project-tech-list">
+                  <span class="tech-pill">Java</span>
+                  <span class="tech-pill">Spring Boot</span>
+                  <span class="tech-pill">HTML5</span>
+                  <span class="tech-pill">CSS</span>
+                  <span class="tech-pill">JavaScript</span>
+                  <span class="tech-pill">MySQL</span>
+                  <span class="tech-pill">REST APIs</span>
+                  <span class="tech-pill">RBAC</span>
+                </div>
+                <div class="project-footer" style="margin-top: 14px;">
+                  <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener"
+                    class="project-link">
+                    View Project ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EDUCATION & CERTIFICATIONS -->
+    <section id="education" class="section-wrapper">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Background</span>
+            <h2 class="section-title">Education & Certifications</h2>
+          </div>
+          <div class="section-desc-wrap">
+            <p class="section-desc">
+              Academic qualifications and specialized full-stack software development training.
+            </p>
+          </div>
+        </div>
+
+        <div class="edu-cert-grid">
+          <!-- EDUCATION COLUMN -->
+          <div class="timeline-column">
+            <h3 class="timeline-col-title">Education</h3>
+
+            <div class="timeline-card">
+              <div class="timeline-date-badge">2021 – 2023</div>
+              <h4 class="timeline-title">Diploma in Computer Engineering</h4>
+              <div class="timeline-inst">Sri Balaji Polytechnic College</div>
+              <p class="timeline-desc">
+                Completed diploma with a strong foundation in programming, database management, and computer
+                fundamentals including Java, SQL, and web technologies.
+              </p>
+            </div>
+
+            <div class="timeline-card">
+              <div class="timeline-date-badge">2019 – 2021</div>
+              <h4 class="timeline-title">ITI in Mechanical Motor Vehicle</h4>
+              <div class="timeline-inst">MIET, Chennai</div>
+              <p class="timeline-desc">
+                Completed vocational training in mechanical systems, diagnostics, and technical problem-solving,
+                developing strong analytical and troubleshooting skills.
+              </p>
+            </div>
+          </div>
+
+          <!-- COURSES & CERTIFICATIONS COLUMN -->
+          <div class="timeline-column">
+            <h3 class="timeline-col-title">Courses & Certifications</h3>
+
+            <div class="timeline-card" style="border-left: 3px solid var(--accent);">
+              <div class="timeline-date-badge">Professional Certification</div>
+              <h4 class="timeline-title">Full Stack Java Developer</h4>
+              <div class="timeline-inst">Besant Technologies, Chennai</div>
+              <p class="timeline-desc">
+                Hands-on training in building secure full-stack web applications using Java, Spring Boot, MySQL, and
+                modern frontend technologies with real-time project development.
+              </p>
+              <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+                <span class="tech-pill">Java Full Stack</span>
+                <span class="tech-pill">Spring Boot 3</span>
+                <span class="tech-pill">MySQL</span>
+                <span class="tech-pill">Real-time Projects</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-card">
+          <span class="contact-tag">Get In Touch</span>
+          <h2 class="contact-title">Let's Build Scalable Solutions Together</h2>
+          <p class="contact-desc">
+            Open for Full Stack Java Developer opportunities. Reach out directly via email, phone, or connect on
+            LinkedIn and GitHub.
+          </p>
+
+          <div class="contact-details-grid">
+            <div class="contact-info-box">
+              <span class="contact-box-label">Email Address</span>
+              <a href="mailto:dhanushgurusamy163@gmail.com" class="contact-box-val">dhanushgurusamy163@gmail.com</a>
+            </div>
+            <!-- <div class="contact-info-box">
+              <span class="contact-box-label">Phone Number</span>
+              <a href="tel:+910000000000" class="contact-box-val">+91 0000000000</a>
+            </div> -->
+            <div class="contact-info-box">
+              <span class="contact-box-label">Location</span>
+              <span class="contact-box-val">Chennai, Tamilnadu</span>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:dhanushgurusamy163@gmail.com" class="btn-pill">Send Email →</a>
+            <a href="https://linkedin.com/in/dhanush-full-stack-developer" target="_blank" rel="noopener"
+              class="btn-secondary">LinkedIn Profile ↗</a>
+            <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener"
+              class="btn-secondary">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>© 2026 Dhanush. All rights reserved. • Full Stack Java Developer</div>
+        <div class="footer-links">
+          <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/dhanush-full-stack-developer" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:dhanushgurusamy163@gmail.com">Email</a>
+          <a href="#hero">Back to Top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SMOOTH SCROLL ANIMATION & INTERACTION ENGINE -->
+  <script>
+    (function () {
+      // 1. MOBILE MENU DRAWER LOGIC
+      const navbar = document.getElementById('navbar');
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link, .mobile-nav-cta');
+
+      function toggleMobileMenu(open) {
+        const isOpen = open !== undefined ? open : !navbar.classList.contains('is-open');
+        if (isOpen) {
+          navbar.classList.add('is-open');
+          mobileToggle.setAttribute('aria-expanded', 'true');
+          mobileDrawer.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('menu-open');
+        } else {
+          navbar.classList.remove('is-open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('menu-open');
+        }
+      }
+
+      if (mobileToggle) {
+        mobileToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          toggleMobileMenu();
+        });
+      }
+
+      // Close menu when clicking any navigation link
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggleMobileMenu(false);
+        });
+      });
+
+      // Close menu on Escape key
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && navbar.classList.contains('is-open')) {
+          toggleMobileMenu(false);
+        }
+      });
+
+      // 2. CANVAS SMOOTH SCROLL ANIMATION ENGINE
+      const TOTAL_FRAMES = 240;
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      let currentFrame = 0;
+      let targetFrame = 0;
+      let lastDrawnFrame = -1;
+      const images = new Array(TOTAL_FRAMES);
+
+      let lastWidth = window.innerWidth;
+      let lastHeight = window.innerHeight;
+
+      function getFrameSrc(index) {
+        const num = String(index + 1).padStart(3, '0');
+        return 'ezgif-frame-' + num + '.jpg';
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        canvas.width = Math.floor(vw * dpr);
+        canvas.height = Math.floor(vh * dpr);
+        canvas.style.width = vw + 'px';
+        canvas.style.height = vh + 'px';
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        lastDrawnFrame = -1;
+        drawFrame(Math.round(currentFrame));
+      }
+
+      function handleResize() {
+        const newWidth = window.innerWidth;
+        const newHeight = window.innerHeight;
+
+        // On mobile, avoid reallocating canvas buffer on small address bar collapse/expand
+        const widthChanged = newWidth !== lastWidth;
+        const heightChangedSignificantly = Math.abs(newHeight - lastHeight) > 100;
+
+        if (widthChanged || heightChangedSignificantly) {
+          lastWidth = newWidth;
+          lastHeight = newHeight;
+          resizeCanvas();
+        }
+      }
+
+      window.addEventListener('resize', handleResize);
+      window.addEventListener('orientationchange', function () {
+        setTimeout(resizeCanvas, 100);
+      });
+
+      function drawFrame(frameIndex) {
+        if (frameIndex === lastDrawnFrame) return;
+
+        frameIndex = Math.max(0, Math.min(TOTAL_FRAMES - 1, frameIndex));
+
+        let img = images[frameIndex];
+
+        // Fallback to nearest loaded frame if current isn't ready
+        if (!img || !img.complete || img.naturalWidth === 0) {
+          for (let i = frameIndex - 1; i >= 0; i--) {
+            if (images[i] && images[i].complete && images[i].naturalWidth > 0) {
+              img = images[i];
+              break;
+            }
+          }
+          if (!img || !img.complete || img.naturalWidth === 0) {
+            for (let i = frameIndex + 1; i < TOTAL_FRAMES; i++) {
+              if (images[i] && images[i].complete && images[i].naturalWidth > 0) {
+                img = images[i];
+                break;
+              }
+            }
+          }
+        }
+
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+
+        const cw = canvas.width;
+        const ch = canvas.height;
+        const nw = img.naturalWidth;
+        const nh = img.naturalHeight;
+
+        // Cinematic cover scale
+        const scale = Math.max(cw / nw, ch / nh);
+        const dw = nw * scale;
+        const dh = nh * scale;
+        const dx = (cw - dw) / 2;
+        const dy = (ch - dh) / 2;
+
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, nw, nh, dx, dy, dw, dh);
+
+        lastDrawnFrame = frameIndex;
+      }
+
+      // Preload all 240 frames
+      function preloadImages() {
+        const firstImg = new Image();
+        firstImg.src = getFrameSrc(0);
+        firstImg.onload = () => {
+          images[0] = firstImg;
+          drawFrame(0);
+        };
+        if (firstImg.complete && firstImg.naturalWidth > 0) {
+          images[0] = firstImg;
+          drawFrame(0);
+        }
+
+        for (let i = 1; i < TOTAL_FRAMES; i++) {
+          const img = new Image();
+          img.src = getFrameSrc(i);
+          img.onload = () => {
+            images[i] = img;
+          };
+          images[i] = img;
+        }
+      }
+
+      function updateTarget() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+        targetFrame = progress * (TOTAL_FRAMES - 1);
+      }
+
+      window.addEventListener('scroll', updateTarget, { passive: true });
+
+      // Smooth damping loop
+      function tick() {
+        updateTarget();
+
+        const diff = targetFrame - currentFrame;
+        if (Math.abs(diff) > 0.001) {
+          currentFrame += diff * 0.1; // Smooth damping
+        } else {
+          currentFrame = targetFrame;
+        }
+
+        drawFrame(Math.round(currentFrame));
+        requestAnimationFrame(tick);
+      }
+
+      // Initialize
+      resizeCanvas();
+      updateTarget();
+      currentFrame = targetFrame;
+      preloadImages();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+
+</html>
