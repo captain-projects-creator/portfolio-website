@@ -60,7 +60,7 @@
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) { about.seq.start(); io.disconnect(); }
-      }, { rootMargin: '150% 0px' });
+      }, { rootMargin: '400% 0px' });
       io.observe(about.el);
     } else about.seq.start();
   }

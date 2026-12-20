@@ -115,8 +115,8 @@ a { color: inherit; }
 #about .scene-wash { background: linear-gradient(90deg, rgba(255, 255, 255, calc(var(--p, 0) * 1.4 - 0.45)) 0%, rgba(255, 255, 255, 0) 52%); }
 /* cinematic cross-fade between scenes (warm, never pure white) */
 .scene-fade { position: absolute; inset: 0; pointer-events: none; background: var(--bg-warm); }
-#hero .scene-fade { opacity: clamp(0, calc((var(--p, 0) - 0.9) * 10), 1); }
-#about .scene-fade { opacity: clamp(0, calc(1 - var(--p, 0) * 22), 1); }
+#hero .scene-fade { opacity: clamp(0, calc((var(--p, 0) - 0.96) * 15), 0.6); }
+#about .scene-fade { opacity: clamp(0, calc(0.6 - var(--p, 0) * 30), 0.6); }
 #hero .scene-canvas { transform: scale(calc(1 + clamp(0, calc((var(--p, 0) - 0.86) * 0.6), 0.08))); transform-origin: 73% 45%; }
 
 .scene-content { position: absolute; inset: 0; padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); }
