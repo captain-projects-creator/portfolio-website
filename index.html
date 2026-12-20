@@ -6,2022 +6,622 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dhanush — Full Stack Java Developer Portfolio</title>
   <meta name="description"
-    content="Portfolio of Dhanush, Full Stack Java Developer specializing in Java 17, Spring Boot 3, Spring Security, JWT, React.js, and AWS EC2 Docker deployments." />
+    content="Portfolio of Dhanush, Full Stack Java Developer from Chennai building secure, scalable web apps with Java 17, Spring Boot 3, Spring Security, JWT, React, MySQL, Docker and AWS." />
+  <meta name="theme-color" content="#ff7000" />
+  <meta name="author" content="Dhanush" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dhanush — Full Stack Java Developer" />
+  <meta property="og:description" content="Secure, scalable web applications with Java 17, Spring Boot 3, React and AWS." />
+  <meta property="og:image" content="animations/hero/hero-001.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff7000'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="animations/hero/hero-001.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet">
-  <style>
-    :root {
-      --bg: #000000;
-      --accent: #ff5018;
-      --accent-glow: rgba(255, 80, 24, 0.4);
-      --accent-hover: #ff6838;
-      --text: #ffffff;
-      --text-muted: #94949e;
-      --card-bg: rgba(14, 14, 18, 0.75);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --card-hover-border: rgba(255, 80, 24, 0.45);
-      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-display: 'Space Grotesk', var(--font-main);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-main);
-      scroll-behavior: auto;
-      overflow-x: hidden;
-      width: 100%;
-      max-width: 100vw;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100vw;
-      min-height: 100vh;
-      background-color: var(--bg);
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    body.menu-open {
-      overflow: hidden !important;
-      touch-action: none;
-    }
-
-    /* Custom Modern Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: var(--bg);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent);
-    }
-
-    /* FIXED CANVAS BACKGROUND */
-    #canvas-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    canvas {
-      display: block;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-    }
-
-    /* Ambient dark gradient overlay to ensure crystal clear contrast on mobile & desktop */
-    .ambient-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      pointer-events: none;
-      z-index: 1;
-      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.85) 100%);
-    }
-
-    /* MAIN CONTENT WRAPPER */
-    #content-wrapper {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 100vw;
-      overflow-x: hidden;
-      pointer-events: auto;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 clamp(16px, 4vw, 32px);
-    }
-
-    /* NAVIGATION */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: rgba(0, 0, 0, 0.7);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      transition: background 0.3s ease;
-      padding-top: env(safe-area-inset-top, 0px);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      text-decoration: none;
-      font-family: var(--font-display);
-      font-size: clamp(1.2rem, 4vw, 1.35rem);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      color: #fff;
-      z-index: 110;
-    }
-
-    .logo span {
-      color: var(--accent);
-      font-size: 1.6rem;
-      line-height: 0;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-      padding: 8px 0;
-    }
-
-    .nav-links a:hover {
-      color: #fff;
-    }
-
-    .nav-cta-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 24px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border-radius: 9999px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 4px 18px var(--accent-glow);
-      text-align: center;
-      touch-action: manipulation;
-    }
-
-    .btn-pill:hover,
-    .btn-pill:focus-visible {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px var(--accent-glow);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 22px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border-radius: 9999px;
-      text-decoration: none;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: all 0.2s ease;
-      text-align: center;
-      touch-action: manipulation;
-    }
-
-    .btn-secondary:hover,
-    .btn-secondary:focus-visible {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.3);
-      transform: translateY(-2px);
-    }
-
-    /* HAMBURGER TOGGLE BUTTON */
-    .mobile-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      min-height: 44px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      cursor: pointer;
-      padding: 0;
-      gap: 5px;
-      z-index: 110;
-      transition: all 0.25s ease;
-      touch-action: manipulation;
-    }
-
-    .mobile-toggle:hover,
-    .mobile-toggle:focus-visible {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: var(--accent);
-    }
-
-    .hamburger-line {
-      display: block;
-      width: 20px;
-      height: 2px;
-      background-color: #ffffff;
-      border-radius: 2px;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
-    }
-
-    /* Mobile Menu Open State */
-    .navbar.is-open .hamburger-line:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-
-    .navbar.is-open .hamburger-line:nth-child(2) {
-      opacity: 0;
-    }
-
-    .navbar.is-open .hamburger-line:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    /* MOBILE DRAWER OVERLAY */
-    .mobile-drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      background: rgba(6, 6, 8, 0.97);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      z-index: 105;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-8px);
-      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      padding: calc(84px + env(safe-area-inset-top, 0px)) clamp(20px, 6vw, 36px) calc(28px + env(safe-area-inset-bottom, 0px));
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      box-sizing: border-box;
-    }
-
-    .navbar.is-open .mobile-drawer {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .mobile-nav-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: 100%;
-    }
-
-    .mobile-nav-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 48px;
-      color: #ffffff;
-      text-decoration: none;
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 5vw, 1.5rem);
-      font-weight: 700;
-      letter-spacing: -0.4px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      transition: all 0.2s ease;
-      touch-action: manipulation;
-    }
-
-    .mobile-nav-link:hover,
-    .mobile-nav-link:active {
-      color: var(--accent);
-      background: rgba(255, 80, 24, 0.08);
-    }
-
-    .mobile-drawer-footer {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      width: 100%;
-    }
-
-    .mobile-nav-cta {
-      width: 100%;
-      min-height: 48px;
-      padding: 12px 24px;
-      font-size: 0.96rem;
-    }
-
-    .mobile-drawer-contact {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.85rem;
-    }
-
-    .mobile-drawer-contact a {
-      color: var(--text-muted);
-      text-decoration: none;
-      word-break: break-all;
-      overflow-wrap: anywhere;
-      min-height: 32px;
-      display: flex;
-      align-items: center;
-    }
-
-    .mobile-drawer-contact a:hover {
-      color: var(--accent);
-    }
-
-    /* HERO SECTION */
-    .hero-section {
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-top: clamp(100px, 14vh, 140px);
-      padding-bottom: clamp(40px, 8vh, 70px);
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 9999px;
-      font-size: clamp(0.74rem, 2.5vw, 0.82rem);
-      font-weight: 500;
-      color: #e2e2e8;
-      width: fit-content;
-      max-width: 100%;
-      margin-bottom: 24px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      line-height: 1.35;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      min-width: 7px;
-      min-height: 7px;
-      background: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 10px #10b981;
-    }
-
-    .hero-top-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 48px;
-      align-items: flex-end;
-      margin-bottom: clamp(36px, 6vh, 56px);
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.6rem, 8vw, 5.8rem);
-      font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: -2px;
-      color: #fff;
-      word-break: break-word;
-    }
-
-    .hero-title span {
-      background: linear-gradient(135deg, #ffffff 30%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-desc-col {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      padding-bottom: 8px;
-    }
-
-    .hero-desc {
-      font-size: clamp(0.95rem, 2.8vw, 1.1rem);
-      line-height: 1.65;
-      color: #d1d1db;
-      font-weight: 400;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    /* CORE COMPETENCY HIGHLIGHTS BAR */
-    .highlights-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      padding: clamp(18px, 3vw, 24px) clamp(18px, 3.5vw, 32px);
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      margin-bottom: 32px;
-    }
-
-    .highlight-item {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .highlight-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.4px;
-    }
-
-    .highlight-title span {
-      color: var(--accent);
-    }
-
-    .highlight-label {
-      font-size: clamp(0.76rem, 2vw, 0.82rem);
-      color: var(--text-muted);
-      font-weight: 500;
-      line-height: 1.4;
-    }
-
-    /* QUICK INFO STRIP */
-    .info-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px clamp(16px, 3vw, 24px);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: clamp(0.8rem, 2.2vw, 0.86rem);
-      color: #b0b0bc;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .info-strip-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 36px;
-      word-break: break-word;
-    }
-
-    .info-strip-item a {
-      color: #fff;
-      text-decoration: none;
-      transition: color 0.2s ease;
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .info-strip-item a:hover {
-      color: var(--accent);
-    }
-
-    /* COMMON SECTION STYLES */
-    .section-wrapper {
-      padding: clamp(70px, 12vh, 120px) 0;
-      position: relative;
-    }
-
-    .section-header {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 36px;
-      align-items: flex-end;
-      margin-bottom: clamp(36px, 6vh, 56px);
-    }
-
-    .section-tag {
-      display: inline-block;
-      font-size: clamp(0.74rem, 2vw, 0.8rem);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.85rem, 5vw, 3.4rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -1.2px;
-      color: #fff;
-      word-break: break-word;
-    }
-
-    .section-desc-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .section-desc {
-      font-size: clamp(0.92rem, 2.5vw, 1.05rem);
-      line-height: 1.65;
-      color: var(--text-muted);
-    }
-
-    /* ABOUT SECTION */
-    .about-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 28px;
-      padding: clamp(24px, 5vw, 48px);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .about-text {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      font-size: clamp(0.95rem, 2.6vw, 1.1rem);
-      line-height: 1.75;
-      color: #d1d1db;
-    }
-
-    .about-text strong {
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .about-pillars {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .pillar-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      padding: 16px 20px;
-      transition: all 0.3s ease;
-    }
-
-    .pillar-card:hover {
-      border-color: var(--card-hover-border);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .pillar-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pillar-title span {
-      color: var(--accent);
-    }
-
-    .pillar-desc {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    /* SKILLS SECTION */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .skill-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: clamp(24px, 4vw, 32px) clamp(20px, 3.5vw, 28px);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .skill-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 28px;
-      right: 28px;
-      height: 3px;
-      background: var(--accent);
-      border-radius: 0 0 3px 3px;
-      opacity: 0.7;
-      transition: opacity 0.3s ease;
-    }
-
-    .skill-card:hover {
-      border-color: var(--card-hover-border);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    .skill-card:hover::before {
-      opacity: 1;
-      box-shadow: 0 0 16px var(--accent);
-    }
-
-    .skill-category {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .skill-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.2rem, 3.2vw, 1.4rem);
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 18px;
-      letter-spacing: -0.5px;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .skill-tag {
-      padding: 6px 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 9999px;
-      font-size: clamp(0.78rem, 2.2vw, 0.85rem);
-      font-weight: 500;
-      color: #e5e5eb;
-      transition: all 0.2s ease;
-    }
-
-    .skill-tag:hover {
-      background: rgba(255, 80, 24, 0.15);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    /* PROJECTS SECTION */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .project-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      overflow: hidden;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-card:hover {
-      border-color: var(--card-hover-border);
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    .project-image-wrap {
-      width: 100%;
-      height: clamp(190px, 32vw, 280px);
-      overflow: hidden;
-      position: relative;
-      background: #09090c;
-    }
-
-    .project-image-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .project-card:hover .project-image-wrap img {
-      transform: scale(1.05);
-    }
-
-    .project-body {
-      padding: clamp(20px, 4vw, 28px);
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .project-top {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .project-date {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--accent);
-    }
-
-    .project-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 3.2vw, 1.32rem);
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.4px;
-      line-height: 1.25;
-    }
-
-    .project-desc {
-      font-size: clamp(0.86rem, 2.4vw, 0.92rem);
-      line-height: 1.6;
-      color: var(--text-muted);
-    }
-
-    .project-tech-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .tech-pill {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 6px;
-      color: #d1d1db;
-    }
-
-    .project-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 4px;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      transition: all 0.2s ease;
-      touch-action: manipulation;
-    }
-
-    .project-link:hover {
-      color: var(--accent-hover);
-      transform: translateX(3px);
-    }
-
-    /* EDUCATION & CERTIFICATIONS (2 COLUMNS) */
-    .edu-cert-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-    }
-
-    .timeline-column {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .timeline-col-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 3.5vw, 1.5rem);
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .timeline-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: clamp(22px, 4vw, 32px);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: all 0.35s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .timeline-card:hover {
-      border-color: var(--card-hover-border);
-      transform: translateY(-4px);
-    }
-
-    .timeline-date-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent);
-      background: rgba(255, 80, 24, 0.1);
-      padding: 4px 10px;
-      border-radius: 9999px;
-      width: fit-content;
-    }
-
-    .timeline-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 3vw, 1.35rem);
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.4px;
-    }
-
-    .timeline-inst {
-      font-size: clamp(0.88rem, 2.4vw, 0.95rem);
-      font-weight: 600;
-      color: #d1d1db;
-    }
-
-    .timeline-desc {
-      font-size: clamp(0.84rem, 2.3vw, 0.9rem);
-      line-height: 1.6;
-      color: var(--text-muted);
-    }
-
-    /* CONTACT SECTION */
-    .contact-section {
-      padding: clamp(70px, 12vh, 120px) 0 clamp(60px, 10vh, 100px);
-    }
-
-    .contact-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 32px;
-      padding: clamp(36px, 8vw, 72px) clamp(20px, 5vw, 48px);
-      text-align: center;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .contact-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 15%;
-      right: 15%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    }
-
-    .contact-tag {
-      font-size: clamp(0.75rem, 2vw, 0.8rem);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--accent);
-    }
-
-    .contact-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 5.5vw, 4rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -1.5px;
-      color: #fff;
-      max-width: 760px;
-      word-break: break-word;
-    }
-
-    .contact-desc {
-      font-size: clamp(0.95rem, 2.8vw, 1.1rem);
-      color: #c4c4d0;
-      max-width: 600px;
-      line-height: 1.65;
-    }
-
-    .contact-details-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      width: 100%;
-      max-width: 900px;
-      margin-top: 8px;
-    }
-
-    .contact-info-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: clamp(16px, 3vw, 20px) 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: all 0.25s ease;
-      min-height: 48px;
-      word-break: break-word;
-    }
-
-    .contact-info-box:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: var(--card-hover-border);
-    }
-
-    .contact-box-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent);
-    }
-
-    .contact-box-val {
-      font-size: clamp(0.85rem, 2.4vw, 0.95rem);
-      font-weight: 600;
-      color: #fff;
-      text-decoration: none;
-      word-break: break-all;
-      overflow-wrap: anywhere;
-      min-height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .contact-box-val:hover {
-      color: var(--accent);
-    }
-
-    .contact-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 8px;
-      width: 100%;
-    }
-
-    /* FOOTER */
-    .footer {
-      padding: 36px 0;
-      padding-bottom: max(36px, env(safe-area-inset-bottom, 0px));
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(0, 0, 0, 0.75);
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--text-muted);
-      font-size: clamp(0.82rem, 2.2vw, 0.88rem);
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 2px;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-
-    /* RESPONSIVE MEDIA QUERIES */
-    /* Tablet & Medium Screens (<= 1024px) */
-    @media (max-width: 1024px) {
-
-      .hero-top-grid,
-      .section-header,
-      .about-card {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
-      }
-
-      .projects-grid,
-      .edu-cert-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .highlights-bar {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .contact-details-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Mobile Screens (<= 768px) */
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none !important;
-      }
-
-      .desktop-only-cta {
-        display: none !important;
-      }
-
-      .mobile-toggle {
-        display: flex;
-      }
-
-      .nav-inner {
-        height: 64px;
-      }
-
-      .hero-top-grid {
-        margin-bottom: 36px;
-      }
-
-      .highlights-bar {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-      }
-
-      .info-strip {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-    }
-
-    /* Small Mobile Screens (<= 480px) */
-    @media (max-width: 480px) {
-      .hero-title {
-        font-size: clamp(2.4rem, 11vw, 3.4rem);
-        line-height: 1.05;
-        letter-spacing: -1.2px;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-        width: 100%;
-      }
-
-      .hero-actions .btn-pill,
-      .hero-actions .btn-secondary {
-        width: 100%;
-        min-height: 48px;
-      }
-
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-actions {
-        flex-direction: column;
-      }
-
-      .contact-actions .btn-pill,
-      .contact-actions .btn-secondary {
-        width: 100%;
-        min-height: 48px;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        gap: 16px;
-        text-align: center;
-      }
-
-      .footer-links {
-        justify-content: center;
-        gap: 16px;
-      }
-    }
-
-    /* Extra Small Viewports (<= 360px: e.g. 320px iPhone SE) */
-    @media (max-width: 360px) {
-      .highlights-bar {
-        grid-template-columns: 1fr;
-        padding: 16px;
-      }
-
-      .container {
-        padding: 0 14px;
-      }
-
-      .status-badge {
-        font-size: 0.72rem;
-        padding: 6px 10px;
-      }
-    }
-
-    /* ACCESSIBILITY: PREFERS-REDUCED-MOTION */
-    @media (prefers-reduced-motion: reduce) {
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-
-      .btn-pill:hover,
-      .btn-secondary:hover,
-      .work-card:hover,
-      .project-card:hover,
-      .skill-card:hover,
-      .timeline-card:hover {
-        transform: none !important;
-      }
-
-      .project-card:hover .project-image-wrap img {
-        transform: none !important;
-      }
-    }
-
-    /* TOUCH SPECIFIC ADJUSTMENTS */
-    @media (hover: none) {
-      .btn-pill:hover {
-        transform: none;
-      }
-
-      .btn-secondary:hover {
-        transform: none;
-      }
-
-      .project-card:hover {
-        transform: none;
-      }
-
-      .project-card:hover .project-image-wrap img {
-        transform: none;
-      }
-
-      .skill-card:hover {
-        transform: none;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Dhanush","jobTitle":"Full Stack Java Developer","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"email":"mailto:dhanushgurusamy163@gmail.com","sameAs":["https://github.com/captain-projects-creator","https://linkedin.com/in/dhanush-full-stack-developer"]}
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#skills">Skip the intro animation</a>
 
-  <!-- BACKGROUND CANVAS FOR SMOOTH SCROLL ANIMATION -->
-  <div id="canvas-container">
-    <canvas id="canvas"></canvas>
-  </div>
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm-1 1 9 7 9-7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7m-8 0h8v8"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5m4-2v6"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5 2.7-2.5Z"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm-3.5-1.2L7 22l5-3 5 3-1.5-8.2"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2m1-3-3-3a15 15 0 0 1 9-8c2-.6 4-.6 5-1-.4 1-.4 3-1 5a15 15 0 0 1-8 9Zm-3-3H3l3-4h4m1 7v3l4-3v-4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/></symbol>
+  </svg>
 
-  <!-- AMBIENT CONTRAST OVERLAY -->
-  <div class="ambient-overlay"></div>
-
-  <!-- FOREGROUND CONTENT SECTIONS -->
-  <div id="content-wrapper">
-
-    <!-- NAVIGATION BAR -->
-    <header class="navbar" id="navbar">
-      <div class="container nav-inner">
-        <a href="#hero" class="logo">
-          DHANUSH<span>.</span>
-        </a>
-
-        <!-- DESKTOP NAVIGATION -->
-        <ul class="nav-links">
-          <li><a href="#hero">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-
-        <div class="nav-cta-wrap">
-          <a href="#contact" class="btn-pill desktop-only-cta">Get In Touch</a>
-
-          <!-- MOBILE HAMBURGER BUTTON -->
-          <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle navigation menu"
-            aria-expanded="false" aria-controls="mobile-menu-drawer">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-          </button>
+  <!-- ================= NAVIGATION ================= -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner" aria-label="Primary">
+      <a href="#hero" class="logo" aria-label="Dhanush — home"><span class="logo-mark">D</span>Dhanush<b>.</b></a>
+      <ul class="nav-links">
+        <li><a href="#hero" data-nav="hero">Home</a></li>
+        <li><a href="#about" data-nav="about">About</a></li>
+        <li><a href="#skills" data-nav="skills">Skills</a></li>
+        <li><a href="#experience" data-nav="experience">Experience</a></li>
+        <li><a href="#projects" data-nav="projects">Projects</a></li>
+        <li><a href="#education" data-nav="education">Education</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-dark nav-cta">Let's talk</a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <ul>
+        <li><a href="#hero" data-nav="hero">Home <span>01</span></a></li>
+        <li><a href="#about" data-nav="about">About <span>02</span></a></li>
+        <li><a href="#skills" data-nav="skills">Skills <span>03</span></a></li>
+        <li><a href="#experience" data-nav="experience">Experience <span>04</span></a></li>
+        <li><a href="#projects" data-nav="projects">Projects <span>05</span></a></li>
+        <li><a href="#education" data-nav="education">Education <span>06</span></a></li>
+        <li><a href="#contact" data-nav="contact">Contact <span>08</span></a></li>
+      </ul>
+      <div class="drawer-foot">
+        <a href="#contact" class="btn btn-primary">Get in touch <svg><use href="#i-arrow" /></svg></a>
+        <div class="socials">
+          <a class="icon-btn" href="https://github.com/captain-projects-creator" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github" /></svg></a>
+          <a class="icon-btn" href="https://linkedin.com/in/dhanush-full-stack-developer" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin" /></svg></a>
+          <a class="icon-btn" href="mailto:dhanushgurusamy163@gmail.com" aria-label="Email"><svg><use href="#i-mail" /></svg></a>
         </div>
       </div>
+    </div>
+  </header>
 
-      <!-- MOBILE DRAWER OVERLAY -->
-      <div id="mobile-menu-drawer" class="mobile-drawer" aria-hidden="true">
-        <ul class="mobile-nav-links">
-          <li><a href="#hero" class="mobile-nav-link">Home</a></li>
-          <li><a href="#about" class="mobile-nav-link">About</a></li>
-          <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
-          <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
-          <li><a href="#education" class="mobile-nav-link">Education</a></li>
-          <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
-        </ul>
-        <div class="mobile-drawer-footer">
-          <a href="#contact" class="btn-pill mobile-nav-cta">Get In Touch</a>
-          <div class="mobile-drawer-contact">
-            <a href="mailto:dhanushgurusamy163@gmail.com">dhanushgurusamy163@gmail.com</a>
-            <a href="tel:+917299626516">+91 7299626516</a>
-          </div>
-        </div>
-      </div>
-    </header>
+  <main>
+    <!-- ================= 01 HERO (pinned frame animation) ================= -->
+    <section id="hero" class="scene" aria-label="Introduction">
+      <div class="scene-stage">
+        <img class="scene-poster" src="animations/hero/hero-001.jpg" alt="" aria-hidden="true" />
+        <canvas class="scene-canvas" role="img" aria-label="Cinematic animation of Dhanush standing in front of an orange backdrop surrounded by technology logos"></canvas>
+        <div class="scene-wash"></div>
 
-    <!-- SECTION 1: HERO -->
-    <section id="hero" class="hero-section">
-      <div class="container">
-        <div class="status-badge">
-          <span class="status-dot"></span>
-          Full Stack Java Developer (Fresher) • Chennai, Tamilnadu
-        </div>
-
-        <div class="hero-top-grid">
-          <h1 class="hero-title">
-            DHANUSH<br>
-            <span>Java Developer</span>
-          </h1>
-          <div class="hero-desc-col">
-            <p class="hero-desc">
-              Detail-oriented Full Stack Java Developer with hands-on experience in designing and developing secure,
-              scalable web applications using Java 17, Spring Boot 3, Spring Security, JWT, React.js, MySQL, HTML, CSS,
-              and JavaScript.
-            </p>
-            <div class="hero-actions">
-              <a href="#projects" class="btn-pill">View Projects ↓</a>
-              <a href="#contact" class="btn-secondary">Contact Me</a>
-              <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener"
-                class="btn-secondary">GitHub Profile ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- CORE COMPETENCY HIGHLIGHTS (Direct from Resume) -->
-        <div class="highlights-bar">
-          <div class="highlight-item">
-            <div class="highlight-title">Java 17 <span>&</span> Spring</div>
-            <div class="highlight-label">Spring Boot 3, Spring Security & REST APIs</div>
-          </div>
-          <div class="highlight-item">
-            <div class="highlight-title">Auth <span>&</span> Security</div>
-            <div class="highlight-label">JWT Token Auth & Role-Based Access</div>
-          </div>
-          <div class="highlight-item">
-            <div class="highlight-title">Docker <span>&</span> AWS</div>
-            <div class="highlight-label">Containerized EC2 Deployment with Nginx & SSL</div>
-          </div>
-          <div class="highlight-item">
-            <div class="highlight-title">React <span>&</span> MySQL</div>
-            <div class="highlight-label">Modern Frontend, Schema Design & CRUD</div>
-          </div>
-        </div>
-
-        <!-- QUICK INFO STRIP (Direct from Resume) -->
-        <div class="info-strip">
-          <div class="info-strip-item">
-            <span>📍 Location:</span>
-            <strong>Chennai, Tamilnadu</strong>
-          </div>
-          <div class="info-strip-item">
-            <span>✉️ Email:</span>
-            <a href="mailto:dhanushgurusamy163@gmail.com">dhanushgurusamy163@gmail.com</a>
-          </div>
-          <div class="info-strip-item">
-            <span>📞 Phone:</span>
-            <a href="tel:+917299626516">+91 7299626516</a>
-          </div>
-          <div class="info-strip-item">
-            <span>🔗 GitHub:</span>
-            <a href="https://github.com/captain-projects-creator" target="_blank"
-              rel="noopener">captain-projects-creator</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: ABOUT ME -->
-    <section id="about" class="section-wrapper">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-tag">About Me</span>
-            <h2 class="section-title">Engineering Secure & Scalable Applications</h2>
-          </div>
-          <div class="section-desc-wrap">
-            <p class="section-desc">
-              Passionate about writing clean code, solving real-world problems, and continuously learning modern
-              full-stack technologies.
-            </p>
-          </div>
-        </div>
-
-        <div class="about-card">
-          <div class="about-text">
-            <p>
-              I am a <strong>Detail-oriented Full Stack Java Developer (Fresher)</strong> with hands-on experience in
-              designing and developing secure, scalable web applications using <strong>Java 17, Spring Boot 3, Spring
-                Security, JWT, React.js, MySQL, HTML, CSS, and JavaScript</strong>.
-            </p>
-            <p>
-              Experienced in building <strong>RESTful APIs</strong>, implementing <strong>role-based
-                authentication</strong>, and deploying containerized applications using <strong>Docker on AWS
-                EC2</strong> with Nginx reverse proxy and SSL encryption.
-            </p>
-          </div>
-          <div class="about-pillars">
-            <div class="pillar-card">
-              <div class="pillar-title"><span>01 /</span> Backend & Architecture</div>
-              <div class="pillar-desc">Building robust REST APIs and modular services using Java 17 and Spring Boot 3
-                framework.</div>
-            </div>
-            <div class="pillar-card">
-              <div class="pillar-title"><span>02 /</span> Security & Identity</div>
-              <div class="pillar-desc">Configuring Spring Security with stateless JWT authentication and granular
-                role-based access control.</div>
-            </div>
-            <div class="pillar-card">
-              <div class="pillar-title"><span>03 /</span> Cloud & Deployment</div>
-              <div class="pillar-desc">Containerizing with Docker and deploying production services on AWS EC2 with
-                Nginx & SSL certificates.</div>
-            </div>
-            <div class="pillar-card">
-              <div class="pillar-title"><span>04 /</span> Database Management</div>
-              <div class="pillar-desc">Relational MySQL schema design, data validation, and high-performance CRUD
-                queries.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: TECHNICAL SKILLS (Categorized 100% from Resume) -->
-    <section id="skills" class="section-wrapper">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-tag">Skills & Expertise</span>
-            <h2 class="section-title">Technical Competencies</h2>
-          </div>
-          <div class="section-desc-wrap">
-            <p class="section-desc">
-              Structured technical proficiencies mastered through hands-on project development and specialized training.
-            </p>
-          </div>
-        </div>
-
-        <div class="skills-grid">
-          <!-- FRONTEND -->
-          <div class="skill-card">
-            <span class="skill-category">Client-Side</span>
-            <h3 class="skill-title">Frontend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">HTML5</span>
-              <span class="skill-tag">CSS</span>
-              <span class="skill-tag">Tailwind CSS 4</span>
-              <span class="skill-tag">JavaScript (ES6)</span>
-              <span class="skill-tag">React.js</span>
-            </div>
-          </div>
-
-          <!-- BACKEND -->
-          <div class="skill-card">
-            <span class="skill-category">Server-Side</span>
-            <h3 class="skill-title">Backend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Java 17</span>
-              <span class="skill-tag">Spring Boot 3</span>
-              <span class="skill-tag">JWT Authentication</span>
-              <span class="skill-tag">REST APIs</span>
-            </div>
-          </div>
-
-          <!-- DEVOPS & DEPLOYMENT -->
-          <div class="skill-card">
-            <span class="skill-category">Infrastructure</span>
-            <h3 class="skill-title">DevOps & Deployment</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">AWS EC2</span>
-              <span class="skill-tag">Docker</span>
-              <span class="skill-tag">Nginx</span>
-              <span class="skill-tag">SSL (Encrypt)</span>
-            </div>
-          </div>
-
-          <!-- DATABASE -->
-          <div class="skill-card">
-            <span class="skill-category">Persistence</span>
-            <h3 class="skill-title">Database</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">MySQL</span>
-              <span class="skill-tag">CRUD Operations</span>
-              <span class="skill-tag">Database Schema Design</span>
-              <span class="skill-tag">Data Validation</span>
-            </div>
-          </div>
-
-          <!-- TOOLS -->
-          <div class="skill-card">
-            <span class="skill-category">Workflow & Utilities</span>
-            <h3 class="skill-title">Tools</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Git</span>
-              <span class="skill-tag">GitHub</span>
-              <span class="skill-tag">VS Code</span>
-              <span class="skill-tag">Postman</span>
-              <span class="skill-tag">Chrome DevTools</span>
-            </div>
-          </div>
-
-          <!-- PRACTICES -->
-          <div class="skill-card">
-            <span class="skill-category">Development Standards</span>
-            <h3 class="skill-title">Core Practices</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Clean Code</span>
-              <span class="skill-tag">Role-Based Access (RBAC)</span>
-              <span class="skill-tag">Containerization</span>
-              <span class="skill-tag">API Integration</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: PROJECTS (Real Projects from Resume) -->
-    <section id="projects" class="section-wrapper">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-tag">Portfolio</span>
-            <h2 class="section-title">Featured Projects</h2>
-          </div>
-          <div class="section-desc-wrap">
-            <p class="section-desc">
-              Production-focused full-stack web applications featuring role-based authentication, modular architecture,
-              and cloud deployment.
-            </p>
-            <div>
-              <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener"
-                class="btn-pill">GitHub Projects ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="projects-grid">
-          <!-- PROJECT 1: SMART LEARNING PLATFORM -->
-          <article class="project-card">
-            <div class="project-image-wrap">
-              <img src="banner1.png" alt="Smart Learning Platform" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <div class="project-top">
-                <span class="project-date">Feb 2026 – Mar 2026</span>
-                <h3 class="project-title">Smart Learning Platform (www.tmmslearnings.com)</h3>
-                <p class="project-desc">
-                  Built a full-stack Smart Learning Platform focused on TNSCERT and CBSE syllabus (Classes 6–12),
-                  enabling structured learning via Standards → Subjects → Units → Topics. Designed an admin panel for
-                  managing educational content using a rich text editor (TipTap) with image and video support.
-                  Implemented authentication, role-based access control (Admin/Student), quiz system, and user progress
-                  tracking.
-                </p>
-              </div>
-              <div>
-                <div class="project-tech-list">
-                  <span class="tech-pill">Java 17</span>
-                  <span class="tech-pill">Spring Boot 3</span>
-                  <span class="tech-pill">TipTap Editor</span>
-                  <span class="tech-pill">Quiz System</span>
-                  <span class="tech-pill">RBAC</span>
-                  <span class="tech-pill">Progress Tracking</span>
-                </div>
-                <div class="project-footer" style="margin-top: 14px;">
-                  <a href="https://www.tmmslearnings.com/" target="_blank" rel="noopener" class="project-link">
-                    Check Live ↗
-                  </a>
+        <div class="scene-content">
+          <div class="container">
+            <!-- beat 1: introduction -->
+            <div class="beat beat-left" data-beat data-start="0" data-end="0.42">
+              <div class="status"><i></i>Open to opportunities · Chennai, Tamil Nadu</div>
+              <h1 class="hero-name">Dhanush<span class="dot">.</span></h1>
+              <p class="hero-role">Full Stack <span>Java Developer</span></p>
+              <p class="hero-intro">I design and build secure, scalable web applications with Java 17, Spring Boot 3,
+                Spring Security, JWT, React.js and MySQL — and ship them in Docker on AWS EC2.</p>
+              <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">View projects <svg><use href="#i-arrow" /></svg></a>
+                <a href="#contact" class="btn btn-ghost">Contact me</a>
+                <div class="hero-socials">
+                  <a class="icon-btn" href="https://github.com/captain-projects-creator" target="_blank" rel="noopener" aria-label="GitHub profile"><svg><use href="#i-github" /></svg></a>
+                  <a class="icon-btn" href="https://linkedin.com/in/dhanush-full-stack-developer" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg><use href="#i-linkedin" /></svg></a>
                 </div>
               </div>
+            </div>
+
+            <!-- beat 2: core competencies (the logos orbit the character in the frames) -->
+            <div class="beat beat-left" data-beat data-start="0.42" data-end="0.78">
+              <span class="eyebrow">What I work with</span>
+              <h2 class="beat-title">Backend depth,<br><em>full-stack</em> reach.</h2>
+              <ul class="highlight-list">
+                <li><b>Java 17 <span>&amp;</span> Spring</b><small>Spring Boot 3, Spring Security &amp; REST APIs</small></li>
+                <li><b>Auth <span>&amp;</span> Security</b><small>JWT token auth &amp; role-based access</small></li>
+                <li><b>Docker <span>&amp;</span> AWS</b><small>Containerised EC2 deployment with Nginx &amp; SSL</small></li>
+                <li><b>React <span>&amp;</span> MySQL</b><small>Modern frontend, schema design &amp; CRUD</small></li>
+              </ul>
+            </div>
+
+            <!-- beat 3: hand-off to About -->
+            <div class="beat beat-left" data-beat data-start="0.78" data-end="0.97" data-fade="0.06">
+              <span class="eyebrow">Next</span>
+              <h2 class="beat-title">Clean code.<br>Real problems.<br><em>Shipped to production.</em></h2>
+              <p class="beat-text">Keep scrolling to meet the developer behind the code.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
+        <div class="scene-progress" aria-hidden="true"></div>
+        <div class="scene-fade"></div>
+      </div>
+    </section>
+
+    <!-- ================= 02 ABOUT (pinned frame animation) ================= -->
+    <section id="about" class="scene" aria-labelledby="about-title">
+      <div class="scene-stage">
+        <canvas class="scene-canvas" role="img" aria-label="Animation of Dhanush walking across the studio and sitting down in a luxury lounge chair"></canvas>
+        <div class="scene-wash"></div>
+
+        <div class="scene-content">
+          <div class="container">
+            <!-- beat 1: character on the left, chair on the right → copy sits on the wall above the chair -->
+            <div class="beat beat-right-top" data-beat data-start="0" data-end="0.26">
+              <span class="eyebrow">02 — About me</span>
+              <h2 class="beat-title" id="about-title">Meet the <em>developer</em> behind the code.</h2>
+            </div>
+
+            <!-- beat 2: as he walks toward the chair → journey on the left -->
+            <div class="beat beat-left-card beat-narrow" data-beat data-start="0.28" data-end="0.54">
+              <div class="glass-card">
+                <span class="eyebrow">My journey</span>
+                <ul class="journey">
+                  <li><b>ITI — Mechanical Motor Vehicle</b><small>MIET, Chennai · 2019 – 2021 · diagnostics &amp; problem-solving</small></li>
+                  <li><b>Diploma — Computer Engineering</b><small>Sri Balaji Polytechnic College · 2021 – 2023</small></li>
+                  <li><b>Full Stack Java Developer training</b><small>Besant Technologies, Chennai</small></li>
+                  <li><b>Shipping real applications</b><small>TrackMate → BookMyEvent → tmmslearnings.com (live)</small></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- beat 3: seated in the chair on the right → full intro card on the left -->
+            <div class="beat beat-left-card" data-beat data-start="0.6" data-end="1">
+              <div class="glass-card">
+                <span class="eyebrow">Who I am</span>
+                <p class="about-intro">I'm a <strong>detail-oriented Full Stack Java Developer (fresher)</strong> with
+                  hands-on experience designing secure, scalable web apps — building <strong>RESTful APIs</strong>,
+                  implementing <strong>role-based authentication</strong>, and deploying containerised apps with
+                  <strong>Docker on AWS EC2</strong> behind Nginx and SSL.</p>
+                <div class="pillars">
+                  <div><b><span>01</span>Backend</b><small>REST APIs &amp; modular services with Spring Boot 3</small></div>
+                  <div><b><span>02</span>Security</b><small>Stateless JWT &amp; granular RBAC</small></div>
+                  <div><b><span>03</span>Cloud</b><small>Docker, AWS EC2, Nginx &amp; SSL</small></div>
+                  <div><b><span>04</span>Data</b><small>MySQL schema design &amp; validation</small></div>
+                </div>
+                <p class="philosophy">My philosophy: write clean code, solve real-world problems, and keep learning
+                  modern full-stack technologies.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scene-progress" aria-hidden="true"></div>
+        <div class="scene-fade"></div>
+      </div>
+    </section>
+
+    <!-- ================= 03 TECH STACK ================= -->
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="geo geo-grid"></div>
+      <div class="geo geo-blob" style="right:-160px; top:40px"></div>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <span class="section-num"><b>03</b> / 08</span>
+            <span class="eyebrow">Tech stack</span>
+            <h2 class="section-title" id="skills-title">Tools I use to <em>build &amp; ship.</em></h2>
+          </div>
+          <p class="section-desc reveal" style="--d:1">The technologies behind my 2026 work — full-stack Java and
+            React web platforms, payment integrations, Linux deployments and an Unreal Engine mobile game.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-group feature glow-card reveal" style="--d:0">
+            <div class="stack-head"><h3>Game Development &amp; 3D Design</h3><span>CUBIQ QUEST</span></div><p class="stack-note">Used to build my Android puzzle game — separate from my Java web stack.</p>
+            <ul class="tech-list">
+              <li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unrealengine/unrealengine-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Unreal Engine</b><small>5.8.3</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blender/blender-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Blender</b><small>3D assets</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>C++</b><small>Gameplay</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Python</b></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Android</b><small>AAB · Play</small></li>
+            </ul>
+          </div>
+          <div class="stack-group wide glow-card reveal" style="--d:1">
+            <div class="stack-head"><h3>Backend Development</h3><span>Server-side</span></div>
+            <ul class="tech-list">
+              <li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Java</b><small>Java 17</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Spring Boot</b><small>3.5</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" loading="lazy" width="34" height="34"><span class="badge"><svg><use href="#i-shield" /></svg></span></span><b>Spring Security</b><small>Auth · RBAC</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Spring Data JPA</b><small>Repositories</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hibernate/hibernate-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Hibernate</b><small>ORM</small></li><li class="tech"><span class="tech-icon tech-glyph">{ }</span><b>REST APIs</b></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Maven</b><small>Build</small></li>
+            </ul>
+          </div>
+          <div class="stack-group narrow glow-card reveal" style="--d:0">
+            <div class="stack-head"><h3>Database</h3><span>Persistence</span></div>
+            <ul class="tech-list">
+              <li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>MySQL</b><small>MySQL 8</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.simpleicons.org/flyway" alt="" loading="lazy" width="34" height="34"></span><b>Flyway</b><small>Migrations</small></li>
+            </ul>
+          </div>
+          <div class="stack-group narrow glow-card reveal" style="--d:1">
+            <div class="stack-head"><h3>Frontend Development</h3><span>Client-side</span></div>
+            <ul class="tech-list">
+              <li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>React</b></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Vite</b></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>JavaScript</b><small>ES6</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>HTML5</b></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>CSS3</b></li>
+            </ul>
+          </div>
+          <div class="stack-group wide glow-card reveal" style="--d:0">
+            <div class="stack-head"><h3>Cloud, DevOps &amp; Deployment</h3><span>Infrastructure</span></div>
+            <ul class="tech-list">
+              <li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Ubuntu Linux</b><small>VPS</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Nginx</b><small>Reverse proxy</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Cloudflare Tunnel</b></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Git</b><small>GitHub</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Firebase</b></li>
+            </ul>
+          </div>
+          <div class="stack-group full glow-card reveal" style="--d:1">
+            <div class="stack-head"><h3>Payment &amp; Integration</h3><span>Services</span></div>
+            <ul class="tech-list">
+              <li class="tech"><span class="tech-icon"><img src="https://cdn.simpleicons.org/razorpay" alt="" loading="lazy" width="34" height="34"></span><b>Razorpay</b><small>Payments</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Firebase Auth</b><small>Authentication</small></li><li class="tech"><span class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" alt="" loading="lazy" width="34" height="34"></span><b>Firebase FCM</b><small>Push notifications</small></li>
+            </ul>
+          </div>
+        </div>
+        <div class="also reveal"><span>Also used</span><span class="chip">Docker</span><span class="chip">AWS EC2</span><span class="chip">JWT</span><span class="chip">PWA</span><span class="chip">Postman</span><span class="chip">VS Code</span></div>
+      </div>
+    </section>
+
+    <!-- ================= 04 EXPERIENCE ================= -->
+    <section id="experience" class="section section-alt" aria-labelledby="exp-title">
+      <div class="geo geo-ring" style="left:-140px; bottom:80px"></div>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <span class="section-num"><b>04</b> / 08</span>
+            <span class="eyebrow">Experience</span>
+            <h2 class="section-title" id="exp-title">Hands-on, <em>project-driven</em> experience.</h2>
+          </div>
+          <p class="section-desc reveal" style="--d:1">Five real-world projects I designed and developed in 2026 —
+            client e-commerce platforms, a real estate platform and CRM, and a published mobile game.</p>
+        </div>
+        <div class="year-mark reveal" aria-hidden="true"><span>2026</span><i></i>5 projects</div>
+        <div class="timeline">
+          <article class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card">
+              <div class="tl-meta"><span class="pill">2026</span><span class="pill pill-dark">Personal product</span></div>
+              <h3>CUBIQ QUEST <span class="tl-sub">· Mobile Puzzle Game</span></h3>
+              <div class="tl-org">Game Developer</div>
+              <ul><li>Built modular C++ gameplay systems in Unreal Engine 5.</li><li>Created custom 3D worlds and assets in Blender.</li><li>Optimised for Android and shipped an AAB to Google Play.</li></ul>
+              <div class="tags"><span class="tag">Unreal Engine 5.8.3</span><span class="tag">C++</span><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">Android</span></div>
             </div>
           </article>
-
-          <!-- PROJECT 2: BOOKMYEVENT -->
-          <article class="project-card">
-            <div class="project-image-wrap">
-              <img src="banner2.png" alt="BookMyEvent Booking System" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <div class="project-top">
-                <span class="project-date">Oct 2025 – Dec 2025</span>
-                <h3 class="project-title">BookMyEvent – Event Booking System</h3>
-                <p class="project-desc">
-                  Full-stack web application built with Java 17 and Spring Boot 3 for secure event registration and
-                  booking. Implemented JWT authentication and role-based access using Spring Security. Developed REST
-                  APIs with MySQL integration and deployed the Dockerized application on AWS EC2 with Nginx and SSL.
-                </p>
-              </div>
-              <div>
-                <div class="project-tech-list">
-                  <span class="tech-pill">Java 17</span>
-                  <span class="tech-pill">Spring Boot 3</span>
-                  <span class="tech-pill">Spring Security</span>
-                  <span class="tech-pill">JWT</span>
-                  <span class="tech-pill">Docker</span>
-                  <span class="tech-pill">AWS EC2</span>
-                  <span class="tech-pill">Nginx & SSL</span>
-                  <span class="tech-pill">MySQL</span>
-                </div>
-                <div class="project-footer" style="margin-top: 14px;">
-                  <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener"
-                    class="project-link">
-                    View Project ↗
-                  </a>
-                </div>
-              </div>
+          <article class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card">
+              <div class="tl-meta"><span class="pill">2026</span><span class="pill pill-dark">Real client project</span></div>
+              <h3>DEV Enterprises <span class="tl-sub">· Real Estate Management Platform</span></h3>
+              <div class="tl-org">Full Stack Developer — Java &amp; React</div>
+              <ul><li>Built a responsive React frontend and Spring Boot REST APIs.</li><li>Developed property inventory, booking, quotation and invoice modules.</li><li>Deployed on Ubuntu VPS with Nginx, Cloudflare Tunnel and Flyway migrations.</li></ul>
+              <div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot 3.5</span><span class="tag">React.js</span><span class="tag">Vite</span><span class="tag">MySQL 8</span><span class="tag">Spring Data JPA</span></div>
             </div>
           </article>
-
-          <!-- PROJECT 3: TRACKMATE -->
-          <article class="project-card">
-            <div class="project-image-wrap">
-              <img src="banner3.png" alt="TrackMate Attendance Management" loading="lazy" />
+          <article class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card">
+              <div class="tl-meta"><span class="pill">2026</span><span class="pill pill-dark">Real client project</span></div>
+              <h3>DEV Enterprises CRM <span class="tl-sub">· Real Estate CRM Dashboard</span></h3>
+              <div class="tl-org">Full Stack Developer</div>
+              <ul><li>Designed an analytics-driven dashboard with performance visualisations.</li><li>Implemented lead, customer, property and plot inventory workflows.</li><li>Built site visit scheduling, bookings, finance and reporting modules.</li></ul>
+              <div class="tags"><span class="tag">CRM</span><span class="tag">Analytics</span><span class="tag">Finance</span><span class="tag">Reports</span></div>
             </div>
-            <div class="project-body">
-              <div class="project-top">
-                <span class="project-date">May 2025 – Sep 2025</span>
-                <h3 class="project-title">TrackMate – Attendance Management System</h3>
-                <p class="project-desc">
-                  Web-based attendance system developed using Java and Spring Boot to manage employees and track
-                  attendance. Implemented authentication and role-based access control. Designed REST APIs with MySQL
-                  integration and built the frontend using HTML, CSS, and JavaScript.
-                </p>
-              </div>
-              <div>
-                <div class="project-tech-list">
-                  <span class="tech-pill">Java</span>
-                  <span class="tech-pill">Spring Boot</span>
-                  <span class="tech-pill">HTML5</span>
-                  <span class="tech-pill">CSS</span>
-                  <span class="tech-pill">JavaScript</span>
-                  <span class="tech-pill">MySQL</span>
-                  <span class="tech-pill">REST APIs</span>
-                  <span class="tech-pill">RBAC</span>
-                </div>
-                <div class="project-footer" style="margin-top: 14px;">
-                  <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener"
-                    class="project-link">
-                    View Project ↗
-                  </a>
-                </div>
-              </div>
+          </article>
+          <article class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card">
+              <div class="tl-meta"><span class="pill">2026</span><span class="pill pill-dark">Real client project</span></div>
+              <h3>Viora Closet <span class="tl-sub">· Fashion E-Commerce Platform</span></h3>
+              <div class="tl-org">Full Stack Developer</div>
+              <ul><li>Built catalogue, cart, wishlist and order management.</li><li>Integrated Firebase Authentication and Razorpay payments.</li><li>Developed Spring Boot REST APIs with MySQL and Flyway.</li></ul>
+              <div class="tags"><span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">Vite</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span></div>
+            </div>
+          </article>
+          <article class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card">
+              <div class="tl-meta"><span class="pill">2026</span><span class="pill pill-dark">Real client project</span></div>
+              <h3>Rakshita Designers <span class="tl-sub">· Aari &amp; Designer Blouse E-Commerce</span></h3>
+              <div class="tl-org">Full Stack Developer</div>
+              <ul><li>Built catalogue, search, cart, wishlist and custom Aari order flows.</li><li>Integrated Razorpay payments with order and payment status tracking.</li><li>Added an admin dashboard, Firebase push notifications and PWA support.</li></ul>
+              <div class="tags"><span class="tag">React.js</span><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">Spring Data JPA</span><span class="tag">Hibernate</span></div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: EDUCATION & CERTIFICATIONS -->
-    <section id="education" class="section-wrapper">
+    <!-- ================= 05 PROJECTS ================= -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="geo geo-blob" style="left:-200px; top:30%"></div>
       <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-tag">Background</span>
-            <h2 class="section-title">Education & Certifications</h2>
+        <div class="section-head">
+          <div class="reveal">
+            <span class="section-num"><b>05</b> / 08</span>
+            <span class="eyebrow">Featured projects · 2026</span>
+            <h2 class="section-title" id="projects-title">Selected <em>work.</em></h2>
           </div>
-          <div class="section-desc-wrap">
-            <p class="section-desc">
-              Academic qualifications and specialized full-stack software development training.
-            </p>
+          <div class="reveal" style="--d:1">
+            <p class="section-desc">Real client e-commerce platforms, a real estate platform and CRM, and my own
+              published Android game — designed, built and deployed end to end.</p>
+            <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="margin-top:18px"><svg><use href="#i-github" /></svg>All projects on GitHub</a>
           </div>
         </div>
 
-        <div class="edu-cert-grid">
-          <!-- EDUCATION COLUMN -->
-          <div class="timeline-column">
-            <h3 class="timeline-col-title">Education</h3>
-
-            <div class="timeline-card">
-              <div class="timeline-date-badge">2021 – 2023</div>
-              <h4 class="timeline-title">Diploma in Computer Engineering</h4>
-              <div class="timeline-inst">Sri Balaji Polytechnic College</div>
-              <p class="timeline-desc">
-                Completed diploma with a strong foundation in programming, database management, and computer
-                fundamentals including Java, SQL, and web technologies.
-              </p>
-            </div>
-
-            <div class="timeline-card">
-              <div class="timeline-date-badge">2019 – 2021</div>
-              <h4 class="timeline-title">ITI in Mechanical Motor Vehicle</h4>
-              <div class="timeline-inst">MIET, Chennai</div>
-              <p class="timeline-desc">
-                Completed vocational training in mechanical systems, diagnostics, and technical problem-solving,
-                developing strong analytical and troubleshooting skills.
-              </p>
-            </div>
-          </div>
-
-          <!-- COURSES & CERTIFICATIONS COLUMN -->
-          <div class="timeline-column">
-            <h3 class="timeline-col-title">Courses & Certifications</h3>
-
-            <div class="timeline-card" style="border-left: 3px solid var(--accent);">
-              <div class="timeline-date-badge">Professional Certification</div>
-              <h4 class="timeline-title">Full Stack Java Developer</h4>
-              <div class="timeline-inst">Besant Technologies, Chennai</div>
-              <p class="timeline-desc">
-                Hands-on training in building secure full-stack web applications using Java, Spring Boot, MySQL, and
-                modern frontend technologies with real-time project development.
-              </p>
-              <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
-                <span class="tech-pill">Java Full Stack</span>
-                <span class="tech-pill">Spring Boot 3</span>
-                <span class="tech-pill">MySQL</span>
-                <span class="tech-pill">Real-time Projects</span>
+        <div class="projects">
+          <article class="project" id="project-cubiq">
+            <a class="project-media reveal" href="https://play.google.com/store/apps/details?id=com.cubiqquest.game" target="_blank" rel="noopener noreferrer" aria-label="Open CUBIQ QUEST — Google Play"><img src="images/projects/cubiq-quest.jpg" alt="CUBIQ QUEST banner with app icon and gameplay screens" loading="lazy" width="1280" height="720" /></a>
+            <div class="reveal" style="--d:1">
+              <span class="project-index">01</span>
+              <div class="project-cats"><span class="pill">Personal product</span><span class="pill pill-outline">Android game</span><span class="pill pill-outline">2026</span></div>
+              <h3>CUBIQ QUEST</h3>
+              <span class="project-date">Mobile Puzzle Game</span>
+              <p>A mobile puzzle game with grid-based block puzzle mechanics, custom 3D environments and progressive level-based gameplay, distributed on Google Play.</p>
+              <div class="tags"><span class="tag">Unreal Engine 5.8.3</span><span class="tag">C++</span><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">Android</span></div>
+              <div class="project-links">
+                <a href="https://play.google.com/store/apps/details?id=com.cubiqquest.game" target="_blank" rel="noopener noreferrer" class="btn btn-dark"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.6 2.6-11.7 6.7 9.1-9.3Zm3.9-3.9 2.9 1.7c.8.5.8 1.7 0 2.2l-2.9 1.7-2.8-2.8 2.8-2.8ZM5.8 1.6l11.7 6.7-2.6 2.6-9.1-9.3Z"/></svg>Google Play</a>
+                <button type="button" class="btn btn-ghost" data-details="details-cubiq">View details <svg><use href="#i-arrow" /></svg></button>
               </div>
+              <template id="details-cubiq">
+                <span class="eyebrow">Personal product · 2026</span>
+                <h3>CUBIQ QUEST</h3>
+                <p class="dialog-role">Game Developer</p>
+                <p>A mobile puzzle game with grid-based block puzzle mechanics, custom 3D environments and progressive level-based gameplay, distributed on Google Play.</p>
+                <h4>Key features &amp; contributions</h4>
+                <ul class="feature-list"><li>Modular C++ gameplay systems in Unreal Engine 5</li><li>Custom 3D environments and assets built in Blender</li><li>Grid-based block puzzle gameplay</li><li>Multiple themed game worlds</li><li>Progressive level-based challenges</li><li>Gameplay and UI optimised for Android devices</li><li>Android App Bundle (AAB) prepared for Google Play</li></ul>
+                <h4>Technology</h4>
+                <div class="tags"><span class="tag">Unreal Engine 5.8.3</span><span class="tag">C++</span><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">Android</span></div>
+              </template>
             </div>
+          </article>
+
+          <article class="project" id="project-dev">
+            <a class="project-media reveal" href="https://deventerprises.co/" target="_blank" rel="noopener noreferrer" aria-label="Open DEV Enterprises — Live website"><img src="images/projects/dev-enterprises.jpg?v=2" alt="DEV Enclave real estate website by DEV Enterprises on laptop and phone" loading="lazy" width="1280" height="720" /></a>
+            <div class="reveal" style="--d:1">
+              <span class="project-index">02</span>
+              <div class="project-cats"><span class="pill">Real client project</span><span class="pill pill-outline">Real estate platform</span><span class="pill pill-outline">2026</span></div>
+              <h3>DEV Enterprises</h3>
+              <span class="project-date">Real Estate Management Platform</span>
+              <p>A full-stack real estate management platform with a React frontend and a Spring Boot REST API backend, deployed on an Ubuntu VPS.</p>
+              <div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot 3.5</span><span class="tag">React.js</span><span class="tag">Vite</span><span class="tag">MySQL 8</span><span class="tag">Spring Data JPA</span><span class="tag">Hibernate</span><span class="tag">Flyway</span><span class="tag">REST APIs</span><span class="tag">Ubuntu VPS</span><span class="tag">Nginx</span><span class="tag">Cloudflare Tunnel</span></div>
+              <div class="project-links">
+                <a href="https://deventerprises.co/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live website <svg><use href="#i-ext" /></svg></a>
+                <button type="button" class="btn btn-ghost" data-details="details-dev">View details <svg><use href="#i-arrow" /></svg></button>
+              </div>
+              <template id="details-dev">
+                <span class="eyebrow">Real client project · 2026</span>
+                <h3>DEV Enterprises</h3>
+                <p class="dialog-role">Full Stack Developer — Java &amp; React</p>
+                <p>A full-stack real estate management platform with a React frontend and a Spring Boot REST API backend, deployed on an Ubuntu VPS.</p>
+                <h4>Key features &amp; contributions</h4>
+                <ul class="feature-list"><li>Responsive React-based frontend</li><li>RESTful backend APIs with Java and Spring Boot</li><li>Database-driven business modules</li><li>Property inventory and booking workflows</li><li>Quotation and invoice management</li><li>MySQL integration with Spring Data JPA</li><li>Database migrations managed with Flyway</li><li>Deployed on Ubuntu VPS with Nginx and Cloudflare Tunnel</li></ul>
+                <h4>Technology</h4>
+                <div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot 3.5</span><span class="tag">React.js</span><span class="tag">Vite</span><span class="tag">MySQL 8</span><span class="tag">Spring Data JPA</span><span class="tag">Hibernate</span><span class="tag">Flyway</span><span class="tag">REST APIs</span><span class="tag">Ubuntu VPS</span><span class="tag">Nginx</span><span class="tag">Cloudflare Tunnel</span></div>
+              </template>
+            </div>
+          </article>
+
+          <article class="project" id="project-crm">
+            <div class="project-media reveal"><img src="images/projects/dev-crm.jpg?v=3" alt="DEV Enterprises real estate CRM dashboard — sensitive business data masked" loading="lazy" width="1280" height="720" /></div>
+            <div class="reveal" style="--d:1">
+              <span class="project-index">03</span>
+              <div class="project-cats"><span class="pill">Real client project</span><span class="pill pill-outline">Private business system</span><span class="pill pill-outline">2026</span></div>
+              <h3>DEV Enterprises CRM</h3>
+              <span class="project-date">Real Estate CRM Dashboard</span>
+              <p>A comprehensive real estate CRM for managing leads, customers, properties, bookings, site visits, finance and sales activities.</p>
+              <div class="tags"><span class="tag">Dashboard Analytics</span><span class="tag">Sales &amp; Leads</span><span class="tag">Property Management</span><span class="tag">Plot Inventory</span><span class="tag">Site Visits</span><span class="tag">Bookings</span><span class="tag">Finance</span><span class="tag">Team</span><span class="tag">Marketing</span><span class="tag">Reports</span><span class="tag">Settings</span></div>
+              <div class="project-links">
+                <span class="private-note"><svg><use href="#i-shield" /></svg>Private system — no public link</span>
+                <button type="button" class="btn btn-ghost" data-details="details-crm">View details <svg><use href="#i-arrow" /></svg></button>
+              </div>
+              <template id="details-crm">
+                <span class="eyebrow">Real client project · 2026</span>
+                <h3>DEV Enterprises CRM</h3>
+                <p class="dialog-role">Full Stack Developer</p>
+                <p>A comprehensive real estate CRM for managing leads, customers, properties, bookings, site visits, finance and sales activities.</p>
+                <h4>Dashboard modules &amp; contributions</h4>
+                <ul class="feature-list"><li>Analytics-driven CRM dashboard</li><li>Lead and customer management workflows</li><li>Property and plot inventory management</li><li>Site visit scheduling and booking workflows</li><li>Financial tracking and reporting modules</li><li>Business performance visualisations</li></ul>
+                <h4>Modules</h4>
+                <div class="tags"><span class="tag">Dashboard Analytics</span><span class="tag">Sales &amp; Leads</span><span class="tag">Property Management</span><span class="tag">Plot Inventory</span><span class="tag">Site Visits</span><span class="tag">Bookings</span><span class="tag">Finance</span><span class="tag">Team</span><span class="tag">Marketing</span><span class="tag">Reports</span><span class="tag">Settings</span></div>
+              </template>
+            </div>
+          </article>
+
+          <article class="project" id="project-viora">
+            <a class="project-media reveal" href="https://shopvioracloset.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Viora Closet — Live website"><img src="images/projects/viora-closet.jpg" alt="Viora Closet banner showing the website on laptop and phone" loading="lazy" width="1280" height="720" /></a>
+            <div class="reveal" style="--d:1">
+              <span class="project-index">04</span>
+              <div class="project-cats"><span class="pill">Real client project</span><span class="pill pill-outline">Fashion e-commerce</span><span class="pill pill-outline">2026</span></div>
+              <h3>Viora Closet</h3>
+              <span class="project-date">Fashion E-Commerce Platform</span>
+              <p>A full-stack fashion e-commerce platform with a modern shopping experience, product discovery and secure online payments.</p>
+              <div class="tags"><span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">Vite</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">REST APIs</span><span class="tag">MySQL</span><span class="tag">Flyway</span><span class="tag">Firebase Auth</span><span class="tag">Razorpay</span><span class="tag">Maven</span></div>
+              <div class="project-links">
+                <a href="https://shopvioracloset.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live website <svg><use href="#i-ext" /></svg></a>
+                <button type="button" class="btn btn-ghost" data-details="details-viora">View details <svg><use href="#i-arrow" /></svg></button>
+              </div>
+              <template id="details-viora">
+                <span class="eyebrow">Real client project · 2026</span>
+                <h3>Viora Closet</h3>
+                <p class="dialog-role">Full Stack Developer</p>
+                <p>A full-stack fashion e-commerce platform with a modern shopping experience, product discovery and secure online payments.</p>
+                <h4>Key features &amp; contributions</h4>
+                <ul class="feature-list"><li>Product browsing and catalogue</li><li>Shopping cart</li><li>Wishlist management</li><li>User authentication</li><li>Order management</li><li>Online payments with Razorpay</li><li>Responsive e-commerce interface</li></ul>
+                <h4>Technology</h4>
+                <div class="tags"><span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">Vite</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">REST APIs</span><span class="tag">MySQL</span><span class="tag">Flyway</span><span class="tag">Firebase Auth</span><span class="tag">Razorpay</span><span class="tag">Maven</span></div>
+              </template>
+            </div>
+          </article>
+
+          <article class="project" id="project-rakshita">
+            <a class="project-media reveal" href="https://rakshitadesigners.com" target="_blank" rel="noopener noreferrer" aria-label="Open Rakshita Designers — Live website"><img src="images/projects/rakshita-designers.jpg" alt="Rakshita Designers banner showing the website on laptop and phone" loading="lazy" width="1280" height="720" /></a>
+            <div class="reveal" style="--d:1">
+              <span class="project-index">05</span>
+              <div class="project-cats"><span class="pill">Real client project</span><span class="pill pill-outline">E-commerce + PWA</span><span class="pill pill-outline">2026</span></div>
+              <h3>Rakshita Designers</h3>
+              <span class="project-date">Aari &amp; Designer Blouse E-Commerce</span>
+              <p>A complete e-commerce platform for an Aari embroidery and designer blouse business, with custom orders, an admin dashboard and PWA support.</p>
+              <div class="tags"><span class="tag">React.js</span><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">Spring Data JPA</span><span class="tag">Hibernate</span><span class="tag">MySQL</span><span class="tag">Razorpay</span><span class="tag">Firebase Cloud Messaging</span><span class="tag">PWA</span><span class="tag">Nginx</span><span class="tag">Ubuntu Linux</span><span class="tag">Maven</span><span class="tag">Git</span></div>
+              <div class="project-links">
+                <a href="https://rakshitadesigners.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live website <svg><use href="#i-ext" /></svg></a>
+                <button type="button" class="btn btn-ghost" data-details="details-rakshita">View details <svg><use href="#i-arrow" /></svg></button>
+              </div>
+              <template id="details-rakshita">
+                <span class="eyebrow">Real client project · 2026</span>
+                <h3>Rakshita Designers</h3>
+                <p class="dialog-role">Full Stack Developer</p>
+                <p>A complete e-commerce platform for an Aari embroidery and designer blouse business, with custom orders, an admin dashboard and PWA support.</p>
+                <h4>Key features &amp; contributions</h4>
+                <ul class="feature-list"><li>Responsive product catalogue</li><li>Category and subcategory navigation</li><li>Product details and search</li><li>Wishlist and shopping cart</li><li>Secure authentication and authorisation</li><li>Razorpay online payment integration</li><li>Order management and payment status tracking</li><li>Custom Aari blouse order management</li><li>Admin dashboard for products, orders and customers</li><li>Firebase-powered admin push notifications</li><li>Progressive Web App support</li><li>RESTful API integration</li></ul>
+                <h4>Technology</h4>
+                <div class="tags"><span class="tag">React.js</span><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">Spring Data JPA</span><span class="tag">Hibernate</span><span class="tag">MySQL</span><span class="tag">Razorpay</span><span class="tag">Firebase Cloud Messaging</span><span class="tag">PWA</span><span class="tag">Nginx</span><span class="tag">Ubuntu Linux</span><span class="tag">Maven</span><span class="tag">Git</span></div>
+              </template>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="earlier">
+          <h3 class="earlier-title reveal">Earlier projects</h3>
+          <div class="earlier-grid">
+            <article class="mini-project glow-card reveal">
+              <a class="mini-media" href="https://www.tmmslearnings.com/" target="_blank" rel="noopener noreferrer" aria-label="Smart Learning Platform — Live site"><img src="banner1.png" alt="Smart Learning Platform" loading="lazy" width="1280" height="720" /></a>
+              <div class="mini-body"><span class="project-date">Feb – Mar 2026 · tmmslearnings.com</span><h4>Smart Learning Platform</h4><div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot 3</span><span class="tag">TipTap</span><span class="tag">RBAC</span></div>
+              <a class="mini-link" href="https://www.tmmslearnings.com/" target="_blank" rel="noopener noreferrer">Live site <svg><use href="#i-ext" /></svg></a></div>
+            </article>
+            <article class="mini-project glow-card reveal">
+              <a class="mini-media" href="https://github.com/captain-projects-creator" target="_blank" rel="noopener noreferrer" aria-label="BookMyEvent — Event Booking — GitHub"><img src="banner2.png" alt="BookMyEvent — Event Booking" loading="lazy" width="1280" height="720" /></a>
+              <div class="mini-body"><span class="project-date">Oct – Dec 2025</span><h4>BookMyEvent — Event Booking</h4><div class="tags"><span class="tag">Spring Security</span><span class="tag">JWT</span><span class="tag">Docker</span><span class="tag">AWS EC2</span></div>
+              <a class="mini-link" href="https://github.com/captain-projects-creator" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#i-ext" /></svg></a></div>
+            </article>
+            <article class="mini-project glow-card reveal">
+              <a class="mini-media" href="https://github.com/captain-projects-creator" target="_blank" rel="noopener noreferrer" aria-label="TrackMate — Attendance Management — GitHub"><img src="banner3.png" alt="TrackMate — Attendance Management" loading="lazy" width="1280" height="720" /></a>
+              <div class="mini-body"><span class="project-date">May – Sep 2025</span><h4>TrackMate — Attendance Management</h4><div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">MySQL</span></div>
+              <a class="mini-link" href="https://github.com/captain-projects-creator" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#i-ext" /></svg></a></div>
+            </article>
           </div>
         </div>
       </div>
+
+      <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+        <button type="button" class="dialog-close" aria-label="Close details">&times;</button>
+        <div class="dialog-body"></div>
+      </dialog>
     </section>
 
-    <!-- SECTION 6: CONTACT -->
-    <section id="contact" class="contact-section">
+    <!-- ================= 06 EDUCATION ================= -->
+    <section id="education" class="section section-alt" aria-labelledby="edu-title">
       <div class="container">
-        <div class="contact-card">
-          <span class="contact-tag">Get In Touch</span>
-          <h2 class="contact-title">Let's Build Scalable Solutions Together</h2>
-          <p class="contact-desc">
-            Open for Full Stack Java Developer opportunities. Reach out directly via email, phone, or connect on
-            LinkedIn and GitHub.
-          </p>
-
-          <div class="contact-details-grid">
-            <div class="contact-info-box">
-              <span class="contact-box-label">Email Address</span>
-              <a href="mailto:dhanushgurusamy163@gmail.com" class="contact-box-val">dhanushgurusamy163@gmail.com</a>
-            </div>
-            <!-- <div class="contact-info-box">
-              <span class="contact-box-label">Phone Number</span>
-              <a href="tel:+910000000000" class="contact-box-val">+91 0000000000</a>
-            </div> -->
-            <div class="contact-info-box">
-              <span class="contact-box-label">Location</span>
-              <span class="contact-box-val">Chennai, Tamilnadu</span>
-            </div>
+        <div class="section-head">
+          <div class="reveal">
+            <span class="section-num"><b>06</b> / 08</span>
+            <span class="eyebrow">Education</span>
+            <h2 class="section-title" id="edu-title">Where the <em>foundation</em> was built.</h2>
           </div>
-
-          <div class="contact-actions">
-            <a href="mailto:dhanushgurusamy163@gmail.com" class="btn-pill">Send Email →</a>
-            <a href="https://linkedin.com/in/dhanush-full-stack-developer" target="_blank" rel="noopener"
-              class="btn-secondary">LinkedIn Profile ↗</a>
-            <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener"
-              class="btn-secondary">GitHub ↗</a>
-          </div>
+          <p class="section-desc reveal" style="--d:1">From mechanical diagnostics to computer engineering — a path
+            that shaped how I troubleshoot and design software.</p>
+        </div>
+        <div class="edu-grid">
+          <article class="edu-card glow-card reveal">
+            <div class="edu-icon"><svg><use href="#i-cap" /></svg></div>
+            <span class="pill">2021 – 2023</span>
+            <h3>Diploma in Computer Engineering</h3>
+            <div class="tl-org">Sri Balaji Polytechnic College</div>
+            <p>A strong foundation in programming, database management and computer fundamentals, including Java, SQL
+              and web technologies.</p>
+          </article>
+          <article class="edu-card glow-card reveal" style="--d:1">
+            <div class="edu-icon"><svg><use href="#i-tool" /></svg></div>
+            <span class="pill">2019 – 2021</span>
+            <h3>ITI in Mechanical Motor Vehicle</h3>
+            <div class="tl-org">MIET, Chennai</div>
+            <p>Vocational training in mechanical systems, diagnostics and technical problem-solving, developing strong
+              analytical and troubleshooting skills.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-      <div class="container footer-inner">
-        <div>© 2026 Dhanush. All rights reserved. • Full Stack Java Developer</div>
-        <div class="footer-links">
-          <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://linkedin.com/in/dhanush-full-stack-developer" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="mailto:dhanushgurusamy163@gmail.com">Email</a>
-          <a href="#hero">Back to Top ↑</a>
+    <!-- ================= 07 CERTIFICATIONS & ACHIEVEMENTS ================= -->
+    <section id="certifications" class="section" aria-labelledby="cert-title">
+      <div class="geo geo-ring" style="right:-120px; top:60px"></div>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <span class="section-num"><b>07</b> / 08</span>
+            <span class="eyebrow">Certifications &amp; achievements</span>
+            <h2 class="section-title" id="cert-title">Milestones <em>so far.</em></h2>
+          </div>
+        </div>
+        <div class="cert-grid">
+          <article class="cert featured reveal">
+            <div class="cert-icon"><svg><use href="#i-award" /></svg></div>
+            <span class="pill" style="align-self:flex-start; margin-bottom:12px">Professional certification</span>
+            <h3>Full Stack Java Developer</h3>
+            <div class="tl-org">Besant Technologies, Chennai</div>
+            <p>Hands-on training in building secure full-stack web applications using Java, Spring Boot, MySQL and
+              modern frontend technologies, with real-time project development.</p>
+            <div class="tags"><span class="tag">Java Full Stack</span><span class="tag">Spring Boot 3</span><span class="tag">MySQL</span><span class="tag">Real-time Projects</span></div>
+          </article>
+          <article class="cert reveal" style="--d:1">
+            <div class="cert-icon"><svg><use href="#i-rocket" /></svg></div>
+            <h3>Launched a live learning platform</h3>
+            <p>Built and shipped tmmslearnings.com — content management, quizzes and progress tracking for Classes 6–12.</p>
+          </article>
+          <article class="cert reveal" style="--d:2">
+            <div class="cert-icon"><svg><use href="#i-cloud" /></svg></div>
+            <h3>Production cloud deployment</h3>
+            <p>Deployed a Dockerised Spring Boot app on AWS EC2 behind an Nginx reverse proxy with SSL encryption.</p>
+          </article>
         </div>
       </div>
-    </footer>
+    </section>
 
-  </div>
+    <!-- ================= 08 CONTACT ================= -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="geo geo-blob" style="right:-180px; bottom:-120px"></div>
+      <div class="container">
+        <div class="contact-wrap">
+          <div class="reveal">
+            <span class="section-num"><b>08</b> / 08</span>
+            <span class="eyebrow">Contact</span>
+            <h2 class="contact-title" id="contact-title">Let's build <em>scalable</em> solutions together.</h2>
+            <p class="contact-lead">Open to Full Stack Java Developer opportunities. Send a message, email me directly,
+              or connect on LinkedIn and GitHub.</p>
+            <ul class="contact-list">
+              <li><a href="mailto:dhanushgurusamy163@gmail.com"><span class="ci"><svg><use href="#i-mail" /></svg></span><span><small>Email</small><b>dhanushgurusamy163@gmail.com</b></span></a></li>
+              <li><a href="https://linkedin.com/in/dhanush-full-stack-developer" target="_blank" rel="noopener"><span class="ci"><svg><use href="#i-linkedin" /></svg></span><span><small>LinkedIn</small><b>dhanush-full-stack-developer</b></span></a></li>
+              <li><a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener"><span class="ci"><svg><use href="#i-github" /></svg></span><span><small>GitHub</small><b>captain-projects-creator</b></span></a></li>
+              <li><div><span class="ci"><svg><use href="#i-pin" /></svg></span><span><small>Location</small><b>Chennai, Tamil Nadu</b></span></div></li>
+            </ul>
+          </div>
 
-  <!-- SMOOTH SCROLL ANIMATION & INTERACTION ENGINE -->
-  <script>
-    (function () {
-      // 1. MOBILE MENU DRAWER LOGIC
-      const navbar = document.getElementById('navbar');
-      const mobileToggle = document.getElementById('mobile-menu-toggle');
-      const mobileDrawer = document.getElementById('mobile-menu-drawer');
-      const mobileLinks = document.querySelectorAll('.mobile-nav-link, .mobile-nav-cta');
+          <form id="contact-form" class="form-card reveal" style="--d:1" novalidate>
+            <h3>Send a message</h3>
+            <p>I usually reply within a day or two.</p>
+            <div class="form-grid">
+              <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required maxlength="100" /><span class="field-error" data-error-for="name"></span></div>
+              <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" /><span class="field-error" data-error-for="email"></span></div>
+              <div class="field full"><label for="f-subject">Subject</label><input id="f-subject" name="subject" required maxlength="150" /><span class="field-error" data-error-for="subject"></span></div>
+              <div class="field full"><label for="f-message">Message</label><textarea id="f-message" name="message" required maxlength="5000"></textarea><span class="field-error" data-error-for="message"></span></div>
+              <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            </div>
+            <div class="form-foot">
+              <button type="submit" class="btn btn-primary">Send message <svg><use href="#i-arrow" /></svg></button>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
 
-      function toggleMobileMenu(open) {
-        const isOpen = open !== undefined ? open : !navbar.classList.contains('is-open');
-        if (isOpen) {
-          navbar.classList.add('is-open');
-          mobileToggle.setAttribute('aria-expanded', 'true');
-          mobileDrawer.setAttribute('aria-hidden', 'false');
-          document.body.classList.add('menu-open');
-        } else {
-          navbar.classList.remove('is-open');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-          mobileDrawer.setAttribute('aria-hidden', 'true');
-          document.body.classList.remove('menu-open');
-        }
-      }
+        <div class="cta-band reveal">
+          <h3>Have a role or project in mind? I'd love to hear about it.</h3>
+          <a href="mailto:dhanushgurusamy163@gmail.com" class="btn">Email me <svg><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-      if (mobileToggle) {
-        mobileToggle.addEventListener('click', function (e) {
-          e.stopPropagation();
-          toggleMobileMenu();
-        });
-      }
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#hero" class="logo"><span class="logo-mark">D</span>Dhanush<b>.</b></a>
+      <div>© <span id="year">2026</span> Dhanush · Full Stack Java Developer</div>
+      <div class="footer-links">
+        <a href="https://github.com/captain-projects-creator" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/dhanush-full-stack-developer" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:dhanushgurusamy163@gmail.com">Email</a>
+        <a href="#hero">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
 
-      // Close menu when clicking any navigation link
-      mobileLinks.forEach(function (link) {
-        link.addEventListener('click', function () {
-          toggleMobileMenu(false);
-        });
-      });
-
-      // Close menu on Escape key
-      window.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && navbar.classList.contains('is-open')) {
-          toggleMobileMenu(false);
-        }
-      });
-
-      // 2. CANVAS SMOOTH SCROLL ANIMATION ENGINE
-      const TOTAL_FRAMES = 240;
-      const canvas = document.getElementById('canvas');
-      const ctx = canvas.getContext('2d', { alpha: false });
-
-      let currentFrame = 0;
-      let targetFrame = 0;
-      let lastDrawnFrame = -1;
-      const images = new Array(TOTAL_FRAMES);
-
-      let lastWidth = window.innerWidth;
-      let lastHeight = window.innerHeight;
-
-      function getFrameSrc(index) {
-        const num = String(index + 1).padStart(3, '0');
-        return 'ezgif-frame-' + num + '.jpg';
-      }
-
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
-
-        canvas.width = Math.floor(vw * dpr);
-        canvas.height = Math.floor(vh * dpr);
-        canvas.style.width = vw + 'px';
-        canvas.style.height = vh + 'px';
-
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-
-        lastDrawnFrame = -1;
-        drawFrame(Math.round(currentFrame));
-      }
-
-      function handleResize() {
-        const newWidth = window.innerWidth;
-        const newHeight = window.innerHeight;
-
-        // On mobile, avoid reallocating canvas buffer on small address bar collapse/expand
-        const widthChanged = newWidth !== lastWidth;
-        const heightChangedSignificantly = Math.abs(newHeight - lastHeight) > 100;
-
-        if (widthChanged || heightChangedSignificantly) {
-          lastWidth = newWidth;
-          lastHeight = newHeight;
-          resizeCanvas();
-        }
-      }
-
-      window.addEventListener('resize', handleResize);
-      window.addEventListener('orientationchange', function () {
-        setTimeout(resizeCanvas, 100);
-      });
-
-      function drawFrame(frameIndex) {
-        if (frameIndex === lastDrawnFrame) return;
-
-        frameIndex = Math.max(0, Math.min(TOTAL_FRAMES - 1, frameIndex));
-
-        let img = images[frameIndex];
-
-        // Fallback to nearest loaded frame if current isn't ready
-        if (!img || !img.complete || img.naturalWidth === 0) {
-          for (let i = frameIndex - 1; i >= 0; i--) {
-            if (images[i] && images[i].complete && images[i].naturalWidth > 0) {
-              img = images[i];
-              break;
-            }
-          }
-          if (!img || !img.complete || img.naturalWidth === 0) {
-            for (let i = frameIndex + 1; i < TOTAL_FRAMES; i++) {
-              if (images[i] && images[i].complete && images[i].naturalWidth > 0) {
-                img = images[i];
-                break;
-              }
-            }
-          }
-        }
-
-        if (!img || !img.complete || img.naturalWidth === 0) return;
-
-        const cw = canvas.width;
-        const ch = canvas.height;
-        const nw = img.naturalWidth;
-        const nh = img.naturalHeight;
-
-        // Cinematic cover scale
-        const scale = Math.max(cw / nw, ch / nh);
-        const dw = nw * scale;
-        const dh = nh * scale;
-        const dx = (cw - dw) / 2;
-        const dy = (ch - dh) / 2;
-
-        ctx.fillStyle = '#000000';
-        ctx.fillRect(0, 0, cw, ch);
-        ctx.drawImage(img, 0, 0, nw, nh, dx, dy, dw, dh);
-
-        lastDrawnFrame = frameIndex;
-      }
-
-      // Preload all 240 frames
-      function preloadImages() {
-        const firstImg = new Image();
-        firstImg.src = getFrameSrc(0);
-        firstImg.onload = () => {
-          images[0] = firstImg;
-          drawFrame(0);
-        };
-        if (firstImg.complete && firstImg.naturalWidth > 0) {
-          images[0] = firstImg;
-          drawFrame(0);
-        }
-
-        for (let i = 1; i < TOTAL_FRAMES; i++) {
-          const img = new Image();
-          img.src = getFrameSrc(i);
-          img.onload = () => {
-            images[i] = img;
-          };
-          images[i] = img;
-        }
-      }
-
-      function updateTarget() {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
-        targetFrame = progress * (TOTAL_FRAMES - 1);
-      }
-
-      window.addEventListener('scroll', updateTarget, { passive: true });
-
-      // Smooth damping loop
-      function tick() {
-        updateTarget();
-
-        const diff = targetFrame - currentFrame;
-        if (Math.abs(diff) > 0.001) {
-          currentFrame += diff * 0.1; // Smooth damping
-        } else {
-          currentFrame = targetFrame;
-        }
-
-        drawFrame(Math.round(currentFrame));
-        requestAnimationFrame(tick);
-      }
-
-      // Initialize
-      resizeCanvas();
-      updateTarget();
-      currentFrame = targetFrame;
-      preloadImages();
-      requestAnimationFrame(tick);
-    })();
-  </script>
+  <script src="lenis.min.js" defer></script>
+  <script src="js/frame-sequence.js?v=8" defer></script>
+  <script src="js/main.js?v=8" defer></script>
 </body>
 
 </html>
